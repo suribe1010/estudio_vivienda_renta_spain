@@ -5,22 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>¿Dónde se ha encarecido realmente el alquiler en España? (2021–2024)</title>
 
-  <!-- Tipografías editoriales (estilo narrativo / data journalism) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-dark: #06070a;
-      --bg-surface: rgba(15, 20, 28, 0.72);
-      --border-subtle: rgba(255, 255, 255, 0.1);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent-red: #dc2626;
-      --accent-red-soft: #f87171;
-      --accent-teal: #0d9488;
-      --accent-teal-soft: #2dd4bf;
+      --paper: #F3EFE6;
+      --paper-card: #FFFFFF;
+      --ink: #141413;
+      --ink-soft: #4A4A45;
+      --line: rgba(20, 20, 19, 0.14);
+      --teal: #0F766E;
+      --teal-bg: rgba(15, 118, 110, 0.08);
+      --crimson: #B91C1C;
+      --crimson-bg: rgba(185, 28, 28, 0.08);
     }
 
     * {
@@ -34,273 +33,403 @@
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.7;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
       overflow-x: hidden;
-      /* Atmósfera de fondo inspirada en la escala divergente del mapa */
+      /* Sutil cuadrícula de plano editorial */
       background-image:
-        radial-gradient(circle at 12% 18%, rgba(13, 148, 136, 0.22), transparent 42%),
-        radial-gradient(circle at 88% 22%, rgba(185, 28, 28, 0.24), transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(15, 23, 42, 0.9), transparent 60%);
-      background-attachment: fixed;
+        linear-gradient(to right, rgba(20, 20, 19, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 20, 19, 0.035) 1px, transparent 1px);
+      background-size: 40px 40px;
     }
 
-    /* ================= HERO / PORTADA CINEMATOGRÁFICA ================= */
-    .hero {
-      min-height: 100vh;
+    /* ========== BARRA SUPERIOR FIJA + PROGRESO ========== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(243, 239, 230, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--ink);
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      text-align: center;
-      padding: 4rem 1.5rem;
-      position: relative;
-    }
-
-    .eyebrow {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.22em;
+      padding: 0.7rem 2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      color: var(--accent-red-soft);
-      margin-bottom: 1.5rem;
-      opacity: 0.9;
-    }
-
-    .hero h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.4rem, 6vw, 4.8rem);
-      font-weight: 700;
-      line-height: 1.12;
-      max-width: 960px;
-      margin-bottom: 1.8rem;
-      letter-spacing: -0.02em;
-    }
-
-    .hero h1 .highlight-red {
-      color: var(--accent-red-soft);
-      text-shadow: 0 0 32px rgba(220, 38, 38, 0.45);
-    }
-
-    .hero h1 .year-range {
-      display: block;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-      font-weight: 400;
-      color: var(--text-muted);
-      margin-top: 0.9rem;
       letter-spacing: 0.08em;
     }
 
-    .hero-subtitle {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: clamp(0.88rem, 1.3vw, 1rem);
-      color: var(--text-muted);
-      max-width: 720px;
-      line-height: 1.8;
-      margin-bottom: 3rem;
+    .topbar-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--crimson));
+      width: 0%;
+      z-index: 101;
+      transition: width 0.1s linear;
     }
 
-    .scroll-hint {
-      position: absolute;
-      bottom: 2.5rem;
+    .topbar-nav {
       display: flex;
-      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .topbar-nav a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .topbar-nav a:hover {
+      color: var(--crimson);
+    }
+
+    /* ========== PORTADA ASIMÉTRICA EDITORIAL ========== */
+    .hero {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 7.5rem 2rem 4rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 3rem;
+      align-items: end;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .kicker {
+      display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .scroll-hint:hover {
-      color: var(--text-main);
-    }
-
-    .scroll-line {
-      width: 1px;
-      height: 44px;
-      background: linear-gradient(to bottom, var(--accent-red-soft), transparent);
-      animation: pulseLine 2s infinite ease-in-out;
-    }
-
-    @keyframes pulseLine {
-      0%, 100% { transform: scaleY(0.6); opacity: 0.4; }
-      50% { transform: scaleY(1); opacity: 1; }
-    }
-
-    /* ================= SECCIONES NARRATIVAS ================= */
-    main {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.5rem 6rem;
-    }
-
-    .story-section {
-      padding: 5.5rem 0;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .section-tag {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
-      letter-spacing: 0.18em;
+      font-weight: 600;
       text-transform: uppercase;
-      color: var(--accent-teal-soft);
-      margin-bottom: 0.75rem;
-      display: inline-block;
-    }
-
-    .story-section h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
-      line-height: 1.2;
-      max-width: 820px;
+      letter-spacing: 0.12em;
+      color: var(--crimson);
       margin-bottom: 1.25rem;
-      color: #ffffff;
     }
 
-    .lead-text {
-      font-size: 1.08rem;
-      color: #cbd5e1;
-      max-width: 780px;
-      margin-bottom: 2.5rem;
+    .kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--crimson);
+      border-radius: 50%;
     }
 
-    .text-red {
-      color: var(--accent-red-soft);
-      font-weight: 600;
+    .hero h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(2.6rem, 5.4vw, 4.7rem);
+      font-weight: 900;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
     }
 
-    .text-teal {
-      color: var(--accent-teal-soft);
-      font-weight: 600;
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--crimson);
     }
 
-    /* Contenedor elegante para Flourish */
-    .viz-frame {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 1.25rem 1.25rem 0.5rem;
-      box-shadow:
-        0 25px 60px -15px rgba(0, 0, 0, 0.75),
-        0 0 0 1px rgba(255, 255, 255, 0.14);
-      margin-bottom: 2.5rem;
-      overflow: hidden;
+    .hero-lead {
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      max-width: 620px;
+      line-height: 1.65;
     }
 
-    /* Bloque de lectura narrativa debajo del gráfico */
-    .insight-block {
-      max-width: 820px;
-      margin-top: 2rem;
-      padding-left: 1.5rem;
-      border-left: 3px solid var(--accent-red);
-      color: #e2e8f0;
-      font-size: 1.03rem;
-      line-height: 1.8;
+    /* Ficha técnica tipo dossier */
+    .dossier-card {
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 1.5rem;
     }
 
-    .insight-block strong {
-      color: #ffffff;
+    .dossier-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-soft);
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1rem;
     }
 
-    .source-note {
-      max-width: 820px;
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .metric-val {
+      font-family: 'Fraunces', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .metric-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 0.2rem;
+    }
+
+    .cta-scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       margin-top: 1.5rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.6;
+      width: 100%;
+      justify-content: center;
+      padding: 0.75rem 1rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    /* Pie de página */
+    .cta-scroll:hover {
+      background: var(--crimson);
+      transform: translate(-2px, -2px);
+    }
+
+    /* ========== CINTA DE LEYENDA / CONTEXTO ========== */
+    .ribbon {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.9rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .pill-red {
+      background: var(--crimson-bg);
+      color: var(--crimson);
+    }
+
+    .pill-teal {
+      background: var(--teal-bg);
+      color: var(--teal);
+    }
+
+    /* ========== CAPÍTULOS ========== */
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 2rem 5rem;
+    }
+
+    .chapter {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chapter-header {
+      display: grid;
+      grid-template-columns: 0.3fr 1.7fr;
+      gap: 2rem;
+      align-items: baseline;
+      margin-bottom: 2.25rem;
+    }
+
+    .chapter-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .chapter h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.65rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+    }
+
+    .chapter-intro {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 720px;
+    }
+
+    /* Lámina del gráfico (se integra sobre el papel) */
+    .plate {
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      box-shadow: 8px 8px 0 rgba(20, 20, 19, 0.08);
+      padding: 1.5rem 1.5rem 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .plate-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    /* Bloque de lectura en 2 columnas */
+    .editorial-notes {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 2.5rem;
+      align-items: start;
+      margin-top: 2rem;
+    }
+
+    .narrative-copy {
+      font-size: 1.05rem;
+      line-height: 1.78;
+      color: var(--ink);
+    }
+
+    .narrative-copy strong {
+      font-weight: 700;
+      background: linear-gradient(transparent 65%, rgba(185, 28, 28, 0.14) 65%);
+      padding: 0 2px;
+    }
+
+    .source-box {
+      background: rgba(255, 255, 255, 0.6);
+      border-left: 3px solid var(--ink);
+      padding: 1rem 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .source-box strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
     footer {
-      border-top: 1px solid var(--border-subtle);
-      text-align: center;
-      padding: 3rem 1.5rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--ink-soft);
     }
 
-    @media (max-width: 640px) {
-      .viz-frame {
-        padding: 0.75rem 0.5rem 0.25rem;
-        border-radius: 10px;
+    @media (max-width: 860px) {
+      .hero,
+      .chapter-header,
+      .editorial-notes {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
       }
-      .story-section {
-        padding: 3.5rem 0;
+      .hero {
+        padding-top: 6rem;
+      }
+      .topbar-nav {
+        display: none;
+      }
+      .plate {
+        padding: 0.75rem 0.5rem 0.5rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- PORTADA -->
+  <div class="topbar-progress" id="progressBar"></div>
+  <nav class="topbar">
+    <span>Dossier Visual · Vivienda en España</span>
+    <div class="topbar-nav">
+      <a href="#pregunta-1">01. Mapa Provincial</a>
+    </div>
+  </nav>
+
+  <!-- PORTADA EDITORIAL -->
   <header class="hero">
-    <span class="eyebrow">• Visualización de Datos · UOC •</span>
-    <h1>
-      ¿Dónde se ha encarecido
-      <span class="highlight-red">realmente el alquiler</span>
-      en España?
-      <span class="year-range">(2021 — 2024)</span>
-    </h1>
-    <p class="hero-subtitle">
-      Análisis visual de la evolución real del alquiler (deflactado al IPC, base 2015 = 0),
-      la renta neta por hogar y la presión de las viviendas de uso turístico en 680 municipios
-      españoles de más de 10.000 habitantes.
-    </p>
-    <a href="#pregunta-1" class="scroll-hint">
-      <span>Explorar el análisis</span>
-      <div class="scroll-line"></div>
-    </a>
-  </header>
-
-  <main>
-    <!-- PREGUNTA 1 -->
-    <section id="pregunta-1" class="story-section">
-      <span class="section-tag">Capítulo 01 · Evolución territorial</span>
-      <h2>1. ¿En qué provincias el alquiler ha subido más que la inflación desde 2015?</h2>
-      <p class="lead-text">
-        En <span class="text-red">rojo</span> destacan las provincias donde el alquiler acumulado desde 2015
-        se ha encarecido más que el coste de la vida (IPC), y en
-        <span class="text-teal">verde azulado</span> aquellas donde ha quedado por debajo.
-        Utiliza el selector superior para recorrer la evolución entre 2021 y 2024.
+    <div>
+      <div class="kicker">Visualización de datos · UOC</div>
+      <h1>¿Dónde se ha encarecido <em>realmente</em> el alquiler en España?</h1>
+      <p class="hero-lead">
+        Un recorrido visual por la evolución real del alquiler (deflactado al IPC, base 2015 = 0),
+        la renta neta por hogar y la presión de las viviendas de uso turístico entre 2021 y 2024.
       </p>
+    </div>
 
-      <div class="viz-frame">
-        <div class="flourish-embed flourish-map" data-src="visualisation/31317438">
-          <script src="https://public.flourish.studio/resources/embed.js"></script>
-          <noscript>
-            <img src="https://public.flourish.studio/visualisation/31317438/thumbnail" width="100%" alt="Mapa coroplético de la evolución del alquiler frente al IPC por provincias (2021-2024)" />
-          </noscript>
+    <aside class="dossier-card">
+      <div class="dossier-title">Ficha técnica del estudio</div>
+      <div class="dossier-grid">
+        <div>
+          <div class="metric-val">680</div>
+          <div class="metric-label">Municipios (>10k hab.)</div>
         </div>
-        <div class="flourish-fallback" data-for="visualisation/31317438">
-          <a href="https://public.flourish.studio/visualisation/31317438/visualisation.json?ref=embed-script">
-            https://public.flourish.studio/visualisation/31317438/visualisation.json?ref=embed-script
-          </a>
+        <div>
+          <div class="metric-val">48</div>
+          <div class="metric-label">Provincias IPVA</div>
+        </div>
+        <div>
+          <div class="metric-val">2015</div>
+          <div class="metric-label">Año base (= 0 %)</div>
+        </div>
+        <div>
+          <div class="metric-val">21–24</div>
+          <div class="metric-label">Periodo analizado</div>
         </div>
       </div>
+      <a href="#pregunta-1" class="cta-scroll">Abrir Capítulo 01 ↓</a>
+    </aside>
+  </header>
 
-      <p class="insight-block">
-        En <strong>2021</strong>, tras años de inflación contenida y el frenazo de precios de 2020 por la pandemia, el alquiler superaba al IPC en casi todo el país. A partir de <strong>2022</strong> el escenario se invierte: el repunte inflacionario, sumado al peso de los contratos vigentes de alquiler y a los topes temporales también en el alquiler, hace que el mapa vire al verde azulado, especialmente en el <strong>noroeste</strong> (Galicia, Asturias, León, Zamora) y parte del interior. Solo un núcleo reducido de mercados más tensionados —<strong>Toledo, Valencia, Málaga, Baleares y Canarias</strong>— se mantiene en rojo o regresa a terreno positivo en <strong>2024</strong>.
-      </p>
-
-      <p class="source-note">
-        Fuente: elaboración propia a partir de datos del INE (IPVA e IPC). Las provincias de Álava, Guipúzcoa, Vizcaya y Navarra aparecen sin datos al no estar cubiertas por el Índice de Precios de la Vivienda en Alquiler del INE.
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    Práctica de Visualización de Datos · Elaboración propia con Flourish y GitHub Pages
-  </footer>
-
-</body>
-</html>
+  <div class="ribbon">
+    <span><span class="pill pill-red">Rojo</span> Alquiler por encima del IPC</span>
+    <span><span class="pill pill-teal">Verde azulado</span> Alquiler por debajo
