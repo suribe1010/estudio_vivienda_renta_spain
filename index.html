@@ -1,419 +1,93 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mapa del Encarecimiento Real del Alquiler en España (2021–2024)</title>
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El alquiler en España (2021–2024)</title>
   <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --red: #b91c1c;
-      --red-soft: #fee2e2;
-      --teal: #0f766e;
-      --teal-soft: #ccfbf1;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      line-height: 1.6;
+      color: #0f172a;
+      background-color: #f8fafc;
     }
-    .container { max-width: 1180px; margin: 0 auto; }
-    header { margin-bottom: 20px; }
-    .eyebrow {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--red);
-      background: var(--red-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+    header {
+      margin-bottom: 48px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 24px;
     }
     h1 {
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      line-height: 1.2;
     }
-    .subtitle { font-size: 15px; color: var(--muted); max-width: 840px; }
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin: 20px 0;
+    .descripcion {
+      font-size: 1.1rem;
+      color: #475569;
     }
-    .kpi {
-      background: var(--card);
-      border: 1px solid var(--border);
+    section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 28px;
+      margin-bottom: 32px;
     }
-    .kpi .label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-    .kpi .value { font-size: 24px; font-weight: 800; }
-    .kpi .hint { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+    h2 {
+      font-size: 1.4rem;
+      margin-top: 0;
+      color: #0f172a;
     }
-    .btn-group { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .ctrl-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
-    button.btn {
-      border: 1px solid var(--border);
+    .hueco-grafico {
       background: #f1f5f9;
-      color: var(--text);
-      padding: 7px 13px;
+      border: 2px dashed #94a3b8;
       border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    button.btn:hover { background: #e2e8f0; }
-    button.btn.active { background: var(--text); color: #ffffff; border-color: var(--text); }
-    .grid-main {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 16px;
-      align-items: stretch;
-    }
-    @media (max-width: 920px) { .grid-main { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-    #map-container { width: 100%; height: 520px; }
-    .legend-note {
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-    .dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      margin-right: 5px;
-      vertical-align: middle;
-    }
-    .side-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-    .side-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th {
-      text-align: left;
-      padding: 8px 6px;
-      border-bottom: 2px solid var(--border);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--muted);
-    }
-    th.num, td.num { text-align: right; }
-    td { padding: 7px 6px; border-bottom: 1px solid #f1f5f9; }
-    .badge-pos {
-      display: inline-block; padding: 2px 7px; border-radius: 999px;
-      font-weight: 700; font-size: 11.5px; background: var(--red-soft); color: var(--red);
-    }
-    .badge-neg {
-      display: inline-block; padding: 2px 7px; border-radius: 999px;
-      font-weight: 700; font-size: 11.5px; background: var(--teal-soft); color: var(--teal);
+      padding: 40px;
+      text-align: center;
+      color: #475569;
+      margin-top: 20px;
     }
     footer {
-      margin-top: 20px; font-size: 12px; color: var(--muted);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 0.9rem;
+      color: #64748b;
+      text-align: center;
+      margin-top: 40px;
     }
-    #status-msg { font-size: 12px; color: var(--muted); text-align: center; padding-top: 6px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="eyebrow">Objetivo 1 · Visualización V1</span>
-      <h1>El mapa del alquiler frente a la inflación (Base 2015 = 0)</h1>
-      <p class="subtitle">
-        ¿En qué provincias el alquiler ha subido <strong>más que el IPC</strong> desde 2015?
-        Al restar 100 al índice real, el <strong>0 %</strong> marca el empate exacto con la inflación:
-        en <span style="color:#b91c1c;font-weight:700;">rojo</span> los territorios que suben por encima del IPC y en
-        <span style="color:#0f766e;font-weight:700;">verde azulado</span> los que quedan por debajo (paleta accesible para daltonismo).
-      </p>
-    </header>
 
-    <section class="kpis">
-      <div class="kpi">
-        <div class="label">Año seleccionado</div>
-        <div class="value" id="kpi-year">2024</div>
-        <div class="hint" id="kpi-ipc">IPC (Base 2015 = 100): 123,47</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Diferencia media nacional</div>
-        <div class="value" id="kpi-avg">−2,04 %</div>
-        <div class="hint" id="kpi-avg-hint">Alquiler Real − 100 (vs. 2015)</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Municipios sobre el IPC</div>
-        <div class="value" id="kpi-over">—</div>
-        <div class="hint">De 680 municipios (&gt;10.000 hab.)</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Provincia más tensionada</div>
-        <div class="value" id="kpi-top">—</div>
-        <div class="hint" id="kpi-top-hint">—</div>
-      </div>
-    </section>
+  <!-- PORTADA -->
+  <header>
+    <h1>¿Dónde se ha encarecido realmente el alquiler en España? (2021–2024)</h1>
+    <p class="descripcion">
+      Análisis visual de la evolución real del alquiler (deflactado al IPC, base 2015 = 0),
+      la renta neta por hogar y la presión de las viviendas de uso turístico en 680 municipios
+      españoles de más de 10.000 habitantes.
+    </p>
+  </header>
 
-    <div class="controls">
-      <div class="btn-group" role="group" aria-label="Seleccionar año">
-        <span class="ctrl-label">Año:</span>
-        <button class="btn" data-year="2021">2021</button>
-        <button class="btn" data-year="2022">2022</button>
-        <button class="btn" data-year="2023">2023</button>
-        <button class="btn active" data-year="2024">2024</button>
-      </div>
-      <div class="btn-group" role="group" aria-label="Seleccionar métrica">
-        <span class="ctrl-label">Métrica:</span>
-        <button class="btn active" data-metric="real">Real (vs. IPC, Base 0)</button>
-        <button class="btn" data-metric="nom">Nominal (sin IPC, Base 0)</button>
-      </div>
+  <!-- PREGUNTA 1 -->
+  <section id="pregunta-1">
+    <h2>1. ¿En qué provincias el alquiler ha subido más que la inflación desde 2015?</h2>
+    <p>
+      Si miramos el precio nominal del alquiler, da la sensación de que ha subido en toda España por igual.
+      Sin embargo, al descontar el efecto del IPC (restando 100 al índice real con base 2015), el
+      <strong>0 %</strong> marca el empate exacto con la inflación: en <strong>rojo</strong> destacan las
+      provincias donde el alquiler se ha encarecido más que el coste de la vida y en
+      <strong>verde azulado</strong> aquellas donde ha quedado por debajo.
+    </p>
+
+    <div class="hueco-grafico">
+      Aquí pegaremos el código <iframe> del Mapa de España hecho en Flourish
     </div>
+  </section>
 
-    <div class="grid-main">
-      <div class="card">
-        <div id="map-container" aria-label="Mapa interactivo de España por provincias"></div>
-        <div class="legend-note">
-          <span><span class="dot" style="background:#0f766e;"></span>&lt; 0 %: Sube menos que el IPC</span>
-          <span><span class="dot" style="background:#f1f5f9;border:1px solid #94a3b8;"></span>0 %: Igual que el IPC</span>
-          <span><span class="dot" style="background:#b91c1c;"></span>&gt; 0 %: Sube más que el IPC</span>
-        </div>
-        <div id="status-msg"></div>
-      </div>
-      <div class="card">
-        <div class="side-title">Top 12 provincias (<span id="table-year">2024</span>)</div>
-        <div class="side-sub">Diferencia frente a 2015 (<span id="table-metric">Real deflactado IPC</span>)</div>
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Provincia</th>
-              <th class="num">Dif. 2015</th>
-              <th class="num">Renta real</th>
-              <th class="num">VUT %</th>
-            </tr>
-          </thead>
-          <tbody id="ranking-body"></tbody>
-        </table>
-      </div>
-    </div>
+  <footer>
+    Fuente: Elaboración propia a partir de datos del INE (2021–2024) · Práctica de Visualización de Datos (UOC)
+  </footer>
 
-    <footer>
-      <span>Fuente: Elaboración propia a partir del INE (Tablas 59060, 30824, 39363, 39366 y 76125).</span>
-      <span>Práctica Visualización de Datos · UOC · Sergio Uribe Sáenz de Cámara</span>
-    </footer>
-  </div>
-
-  <script>
-    const DATA_BY_YEAR = {"2021": [{"code": "02", "name": "Albacete", "ccaa": "Castilla-La Mancha", "lon": -1.86, "lat": 38.99, "n": 6, "real": 0.5, "nom": 7.58, "tension_lbl": "Bajo", "var_real": -1.22, "vut": 0.07, "vut_lbl": "Bajo", "renta": 26640.0}, {"code": "03", "name": "Alicante", "ccaa": "Comunitat Valenciana", "lon": -0.48, "lat": 38.35, "n": 37, "real": 4.36, "nom": 11.71, "tension_lbl": "Bajo", "var_real": -0.88, "vut": 2.71, "vut_lbl": "Alto", "renta": 25248.0}, {"code": "04", "name": "Almería", "ccaa": "Andalucía", "lon": -2.46, "lat": 36.84, "n": 13, "real": 3.08, "nom": 10.35, "tension_lbl": "Bajo", "var_real": -1.29, "vut": 1.77, "vut_lbl": "Alto", "renta": 25082.0}, {"code": "05", "name": "Ávila", "ccaa": "Castilla y León", "lon": -4.7, "lat": 40.66, "n": 1, "real": 5.07, "nom": 12.48, "tension_lbl": "Bajo", "var_real": -0.67, "vut": 0.44, "vut_lbl": "Bajo", "renta": 29836.0}, {"code": "06", "name": "Badajoz", "ccaa": "Extremadura", "lon": -6.97, "lat": 38.88, "n": 8, "real": 1.47, "nom": 8.62, "tension_lbl": "Bajo", "var_real": -1.4, "vut": 0.11, "vut_lbl": "Bajo", "renta": 25834.0}, {"code": "07", "name": "Illes Balears", "ccaa": "Illes Balears", "lon": 2.95, "lat": 39.62, "n": 24, "real": 6.4, "nom": 13.9, "tension_lbl": "Bajo", "var_real": -0.53, "vut": 7.43, "vut_lbl": "Crítico", "renta": 33341.0}, {"code": "08", "name": "Barcelona", "ccaa": "Cataluña", "lon": 2.17, "lat": 41.39, "n": 81, "real": 6.69, "nom": 14.21, "tension_lbl": "Bajo", "var_real": -1.14, "vut": 0.45, "vut_lbl": "Bajo", "renta": 37007.0}, {"code": "09", "name": "Burgos", "ccaa": "Castilla y León", "lon": -3.7, "lat": 42.34, "n": 3, "real": 1.59, "nom": 8.76, "tension_lbl": "Bajo", "var_real": -1.22, "vut": 0.15, "vut_lbl": "Bajo", "renta": 30858.0}, {"code": "10", "name": "Cáceres", "ccaa": "Extremadura", "lon": -6.37, "lat": 39.47, "n": 4, "real": 2.11, "nom": 9.31, "tension_lbl": "Bajo", "var_real": -1.01, "vut": 0.2, "vut_lbl": "Bajo", "renta": 27237.0}, {"code": "11", "name": "Cádiz", "ccaa": "Andalucía", "lon": -6.29, "lat": 36.53, "n": 21, "real": 2.11, "nom": 9.31, "tension_lbl": "Bajo", "var_real": -1.5, "vut": 2.92, "vut_lbl": "Alto", "renta": 25883.0}, {"code": "12", "name": "Castellón", "ccaa": "Comunitat Valenciana", "lon": -0.04, "lat": 39.99, "n": 11, "real": 4.27, "nom": 11.62, "tension_lbl": "Bajo", "var_real": -0.93, "vut": 0.56, "vut_lbl": "Medio", "renta": 29794.0}, {"code": "13", "name": "Ciudad Real", "ccaa": "Castilla-La Mancha", "lon": -3.93, "lat": 38.99, "n": 12, "real": 2.34, "nom": 9.55, "tension_lbl": "Bajo", "var_real": -1.16, "vut": 0.12, "vut_lbl": "Bajo", "renta": 26685.0}, {"code": "14", "name": "Córdoba", "ccaa": "Andalucía", "lon": -4.78, "lat": 37.88, "n": 11, "real": -0.32, "nom": 6.71, "tension_lbl": "Bajo", "var_real": -2.18, "vut": 0.15, "vut_lbl": "Bajo", "renta": 24430.0}, {"code": "15", "name": "Coruña, A", "ccaa": "Galicia", "lon": -8.41, "lat": 43.36, "n": 20, "real": 0.23, "nom": 7.3, "tension_lbl": "Bajo", "var_real": -1.56, "vut": 0.55, "vut_lbl": "Medio", "renta": 30324.0}, {"code": "16", "name": "Cuenca", "ccaa": "Castilla-La Mancha", "lon": -2.13, "lat": 40.07, "n": 2, "real": 6.5, "nom": 14.01, "tension_lbl": "Bajo", "var_real": 0.25, "vut": 0.48, "vut_lbl": "Bajo", "renta": 29707.0}, {"code": "17", "name": "Girona", "ccaa": "Cataluña", "lon": 2.82, "lat": 41.98, "n": 20, "real": 3.14, "nom": 10.41, "tension_lbl": "Bajo", "var_real": -1.17, "vut": 4.23, "vut_lbl": "Crítico", "renta": 30892.0}, {"code": "18", "name": "Granada", "ccaa": "Andalucía", "lon": -3.6, "lat": 37.18, "n": 19, "real": 5.16, "nom": 12.57, "tension_lbl": "Bajo", "var_real": -0.37, "vut": 0.6, "vut_lbl": "Medio", "renta": 26568.0}, {"code": "19", "name": "Guadalajara", "ccaa": "Castilla-La Mancha", "lon": -3.17, "lat": 40.63, "n": 5, "real": 6.78, "nom": 14.31, "tension_lbl": "Bajo", "var_real": -0.65, "vut": 0.09, "vut_lbl": "Bajo", "renta": 35430.0}, {"code": "21", "name": "Huelva", "ccaa": "Andalucía", "lon": -6.94, "lat": 37.26, "n": 12, "real": 1.38, "nom": 8.53, "tension_lbl": "Bajo", "var_real": -1.26, "vut": 1.0, "vut_lbl": "Medio", "renta": 26621.0}, {"code": "22", "name": "Huesca", "ccaa": "Aragón", "lon": -0.41, "lat": 42.14, "n": 5, "real": 3.34, "nom": 10.63, "tension_lbl": "Bajo", "var_real": -1.14, "vut": 0.38, "vut_lbl": "Bajo", "renta": 31328.0}, {"code": "23", "name": "Jaén", "ccaa": "Andalucía", "lon": -3.79, "lat": 37.77, "n": 11, "real": 1.81, "nom": 8.99, "tension_lbl": "Bajo", "var_real": -1.31, "vut": 0.15, "vut_lbl": "Bajo", "renta": 25878.0}, {"code": "24", "name": "León", "ccaa": "Castilla y León", "lon": -5.57, "lat": 42.6, "n": 6, "real": -0.41, "nom": 6.62, "tension_lbl": "Bajo", "var_real": -1.79, "vut": 0.26, "vut_lbl": "Bajo", "renta": 27684.0}, {"code": "25", "name": "Lleida", "ccaa": "Cataluña", "lon": 0.62, "lat": 41.62, "n": 5, "real": 3.03, "nom": 10.3, "tension_lbl": "Bajo", "var_real": -0.84, "vut": 0.27, "vut_lbl": "Bajo", "renta": 30514.0}, {"code": "26", "name": "Rioja, La", "ccaa": "La Rioja", "lon": -2.45, "lat": 42.47, "n": 5, "real": 4.21, "nom": 11.56, "tension_lbl": "Bajo", "var_real": -1.27, "vut": 0.35, "vut_lbl": "Bajo", "renta": 30269.0}, {"code": "27", "name": "Lugo", "ccaa": "Galicia", "lon": -7.56, "lat": 43.01, "n": 6, "real": 0.24, "nom": 7.31, "tension_lbl": "Bajo", "var_real": -1.12, "vut": 0.98, "vut_lbl": "Medio", "renta": 27363.0}, {"code": "28", "name": "Madrid", "ccaa": "Comunidad de Madrid", "lon": -3.7, "lat": 40.42, "n": 47, "real": 5.25, "nom": 12.67, "tension_lbl": "Bajo", "var_real": -1.09, "vut": 0.23, "vut_lbl": "Bajo", "renta": 43098.0}, {"code": "29", "name": "Málaga", "ccaa": "Andalucía", "lon": -4.42, "lat": 36.72, "n": 19, "real": 7.6, "nom": 15.19, "tension_lbl": "Bajo", "var_real": -1.17, "vut": 3.72, "vut_lbl": "Alto", "renta": 25767.0}, {"code": "30", "name": "Murcia", "ccaa": "Región de Murcia", "lon": -1.13, "lat": 37.99, "n": 29, "real": 3.38, "nom": 10.67, "tension_lbl": "Bajo", "var_real": -1.04, "vut": 0.62, "vut_lbl": "Medio", "renta": 26800.0}, {"code": "32", "name": "Ourense", "ccaa": "Galicia", "lon": -7.86, "lat": 42.34, "n": 5, "real": -0.57, "nom": 6.44, "tension_lbl": "Bajo", "var_real": -1.17, "vut": 0.15, "vut_lbl": "Bajo", "renta": 26317.0}, {"code": "33", "name": "Asturias", "ccaa": "Principado de Asturias", "lon": -5.85, "lat": 43.36, "n": 19, "real": 0.01, "nom": 7.06, "tension_lbl": "Bajo", "var_real": -1.77, "vut": 0.86, "vut_lbl": "Medio", "renta": 28954.0}, {"code": "34", "name": "Palencia", "ccaa": "Castilla y León", "lon": -4.53, "lat": 42.01, "n": 1, "real": 1.98, "nom": 9.17, "tension_lbl": "Bajo", "var_real": -1.74, "vut": 0.07, "vut_lbl": "Bajo", "renta": 29922.0}, {"code": "35", "name": "Las Palmas", "ccaa": "Canarias", "lon": -15.43, "lat": 28.12, "n": 22, "real": 5.69, "nom": 13.14, "tension_lbl": "Bajo", "var_real": -1.44, "vut": 6.0, "vut_lbl": "Crítico", "renta": 28485.0}, {"code": "36", "name": "Pontevedra", "ccaa": "Galicia", "lon": -8.64, "lat": 42.43, "n": 24, "real": 1.57, "nom": 8.73, "tension_lbl": "Bajo", "var_real": -0.79, "vut": 1.63, "vut_lbl": "Alto", "renta": 28727.0}, {"code": "37", "name": "Salamanca", "ccaa": "Castilla y León", "lon": -5.66, "lat": 40.97, "n": 4, "real": -0.72, "nom": 6.27, "tension_lbl": "Bajo", "var_real": -1.37, "vut": 0.44, "vut_lbl": "Bajo", "renta": 26800.0}, {"code": "38", "name": "Santa Cruz de Tenerife", "ccaa": "Canarias", "lon": -16.25, "lat": 28.46, "n": 20, "real": 6.1, "nom": 13.58, "tension_lbl": "Bajo", "var_real": -1.32, "vut": 3.74, "vut_lbl": "Alto", "renta": 27616.0}, {"code": "39", "name": "Cantabria", "ccaa": "Cantabria", "lon": -3.81, "lat": 43.46, "n": 10, "real": 1.95, "nom": 9.14, "tension_lbl": "Bajo", "var_real": -0.97, "vut": 0.91, "vut_lbl": "Medio", "renta": 31095.0}, {"code": "40", "name": "Segovia", "ccaa": "Castilla y León", "lon": -4.12, "lat": 40.95, "n": 1, "real": 1.63, "nom": 8.8, "tension_lbl": "Bajo", "var_real": -0.48, "vut": 0.4, "vut_lbl": "Bajo", "renta": 32015.0}, {"code": "41", "name": "Sevilla", "ccaa": "Andalucía", "lon": -5.98, "lat": 37.39, "n": 37, "real": 4.41, "nom": 11.77, "tension_lbl": "Bajo", "var_real": -1.12, "vut": 0.19, "vut_lbl": "Bajo", "renta": 27257.0}, {"code": "42", "name": "Soria", "ccaa": "Castilla y León", "lon": -2.47, "lat": 41.76, "n": 1, "real": 4.57, "nom": 11.94, "tension_lbl": "Bajo", "var_real": -0.38, "vut": 0.45, "vut_lbl": "Bajo", "renta": 32836.0}, {"code": "43", "name": "Tarragona", "ccaa": "Cataluña", "lon": 1.25, "lat": 41.12, "n": 15, "real": 3.6, "nom": 10.91, "tension_lbl": "Bajo", "var_real": -0.94, "vut": 2.88, "vut_lbl": "Alto", "renta": 29797.0}, {"code": "44", "name": "Teruel", "ccaa": "Aragón", "lon": -1.11, "lat": 40.35, "n": 2, "real": 2.84, "nom": 10.09, "tension_lbl": "Bajo", "var_real": -0.47, "vut": 0.47, "vut_lbl": "Bajo", "renta": 31790.0}, {"code": "45", "name": "Toledo", "ccaa": "Castilla-La Mancha", "lon": -4.03, "lat": 39.86, "n": 11, "real": 8.81, "nom": 16.48, "tension_lbl": "Bajo", "var_real": -0.17, "vut": 0.21, "vut_lbl": "Bajo", "renta": 28233.0}, {"code": "46", "name": "Valencia", "ccaa": "Comunitat Valenciana", "lon": -0.38, "lat": 39.47, "n": 51, "real": 6.56, "nom": 14.07, "tension_lbl": "Bajo", "var_real": -0.34, "vut": 0.42, "vut_lbl": "Bajo", "renta": 29435.0}, {"code": "47", "name": "Valladolid", "ccaa": "Castilla y León", "lon": -4.72, "lat": 41.65, "n": 4, "real": 3.92, "nom": 11.25, "tension_lbl": "Bajo", "var_real": -1.59, "vut": 0.1, "vut_lbl": "Bajo", "renta": 31841.0}, {"code": "49", "name": "Zamora", "ccaa": "Castilla y León", "lon": -5.74, "lat": 41.5, "n": 2, "real": 0.22, "nom": 7.3, "tension_lbl": "Bajo", "var_real": -1.06, "vut": 0.23, "vut_lbl": "Bajo", "renta": 26180.0}, {"code": "50", "name": "Zaragoza", "ccaa": "Aragón", "lon": -0.88, "lat": 41.65, "n": 6, "real": 2.73, "nom": 9.98, "tension_lbl": "Bajo", "var_real": -1.25, "vut": 0.14, "vut_lbl": "Bajo", "renta": 29827.0}, {"code": "51", "name": "Ceuta", "ccaa": "Ceuta", "lon": -5.32, "lat": 35.89, "n": 1, "real": -0.16, "nom": 6.88, "tension_lbl": "Bajo", "var_real": -1.64, "vut": 0.21, "vut_lbl": "Bajo", "renta": 37982.0}, {"code": "52", "name": "Melilla", "ccaa": "Melilla", "lon": -2.94, "lat": 35.29, "n": 1, "real": -1.17, "nom": 5.8, "tension_lbl": "Bajo", "var_real": -2.32, "vut": 0.18, "vut_lbl": "Bajo", "renta": 39090.0}], "2022": [{"code": "02", "name": "Albacete", "ccaa": "Castilla-La Mancha", "lon": -1.86, "lat": 38.99, "n": 6, "real": -5.42, "nom": 9.75, "tension_lbl": "Bajo", "var_real": -5.9, "vut": 0.11, "vut_lbl": "Bajo", "renta": 25755.0}, {"code": "03", "name": "Alicante", "ccaa": "Comunitat Valenciana", "lon": -0.48, "lat": 38.35, "n": 37, "real": -1.17, "nom": 14.68, "tension_lbl": "Bajo", "var_real": -5.29, "vut": 2.68, "vut_lbl": "Alto", "renta": 24634.0}, {"code": "04", "name": "Almería", "ccaa": "Andalucía", "lon": -2.46, "lat": 36.84, "n": 13, "real": -2.23, "nom": 13.45, "tension_lbl": "Bajo", "var_real": -5.16, "vut": 1.87, "vut_lbl": "Alto", "renta": 24160.0}, {"code": "05", "name": "Ávila", "ccaa": "Castilla y León", "lon": -4.7, "lat": 40.66, "n": 1, "real": 0.06, "nom": 16.11, "tension_lbl": "Bajo", "var_real": -4.79, "vut": 0.4, "vut_lbl": "Bajo", "renta": 28706.0}, {"code": "06", "name": "Badajoz", "ccaa": "Extremadura", "lon": -6.97, "lat": 38.88, "n": 8, "real": -4.45, "nom": 10.88, "tension_lbl": "Bajo", "var_real": -5.83, "vut": 0.15, "vut_lbl": "Bajo", "renta": 24886.0}, {"code": "07", "name": "Illes Balears", "ccaa": "Illes Balears", "lon": 2.95, "lat": 39.62, "n": 24, "real": 1.69, "nom": 18.0, "tension_lbl": "Bajo", "var_real": -4.42, "vut": 6.85, "vut_lbl": "Crítico", "renta": 33931.0}, {"code": "08", "name": "Barcelona", "ccaa": "Cataluña", "lon": 2.17, "lat": 41.39, "n": 81, "real": 0.74, "nom": 16.9, "tension_lbl": "Bajo", "var_real": -5.57, "vut": 0.38, "vut_lbl": "Bajo", "renta": 35874.0}, {"code": "09", "name": "Burgos", "ccaa": "Castilla y León", "lon": -3.7, "lat": 42.34, "n": 3, "real": -4.43, "nom": 10.9, "tension_lbl": "Bajo", "var_real": -5.93, "vut": 0.18, "vut_lbl": "Bajo", "renta": 29746.0}, {"code": "10", "name": "Cáceres", "ccaa": "Extremadura", "lon": -6.37, "lat": 39.47, "n": 4, "real": -4.05, "nom": 11.34, "tension_lbl": "Bajo", "var_real": -6.01, "vut": 0.23, "vut_lbl": "Bajo", "renta": 26101.0}, {"code": "11", "name": "Cádiz", "ccaa": "Andalucía", "lon": -6.29, "lat": 36.53, "n": 21, "real": -3.79, "nom": 11.64, "tension_lbl": "Bajo", "var_real": -5.77, "vut": 3.35, "vut_lbl": "Alto", "renta": 25204.0}, {"code": "12", "name": "Castellón", "ccaa": "Comunitat Valenciana", "lon": -0.04, "lat": 39.99, "n": 11, "real": -1.11, "nom": 14.75, "tension_lbl": "Bajo", "var_real": -5.15, "vut": 0.63, "vut_lbl": "Medio", "renta": 28960.0}, {"code": "13", "name": "Ciudad Real", "ccaa": "Castilla-La Mancha", "lon": -3.93, "lat": 38.99, "n": 12, "real": -3.72, "nom": 11.73, "tension_lbl": "Bajo", "var_real": -5.93, "vut": 0.13, "vut_lbl": "Bajo", "renta": 25806.0}, {"code": "14", "name": "Córdoba", "ccaa": "Andalucía", "lon": -4.78, "lat": 37.88, "n": 11, "real": -5.8, "nom": 9.31, "tension_lbl": "Bajo", "var_real": -5.46, "vut": 0.21, "vut_lbl": "Bajo", "renta": 23453.0}, {"code": "15", "name": "Coruña, A", "ccaa": "Galicia", "lon": -8.41, "lat": 43.36, "n": 20, "real": -5.32, "nom": 9.87, "tension_lbl": "Bajo", "var_real": -5.53, "vut": 0.62, "vut_lbl": "Medio", "renta": 29580.0}, {"code": "16", "name": "Cuenca", "ccaa": "Castilla-La Mancha", "lon": -2.13, "lat": 40.07, "n": 2, "real": 1.8, "nom": 18.13, "tension_lbl": "Bajo", "var_real": -4.42, "vut": 0.51, "vut_lbl": "Medio", "renta": 28332.0}, {"code": "17", "name": "Girona", "ccaa": "Cataluña", "lon": 2.82, "lat": 41.98, "n": 20, "real": -2.35, "nom": 13.32, "tension_lbl": "Bajo", "var_real": -5.32, "vut": 3.96, "vut_lbl": "Alto", "renta": 30011.0}, {"code": "18", "name": "Granada", "ccaa": "Andalucía", "lon": -3.6, "lat": 37.18, "n": 19, "real": -0.87, "nom": 15.03, "tension_lbl": "Bajo", "var_real": -5.74, "vut": 0.66, "vut_lbl": "Medio", "renta": 25798.0}, {"code": "19", "name": "Guadalajara", "ccaa": "Castilla-La Mancha", "lon": -3.17, "lat": 40.63, "n": 5, "real": 1.22, "nom": 17.46, "tension_lbl": "Bajo", "var_real": -5.18, "vut": 0.12, "vut_lbl": "Bajo", "renta": 34625.0}, {"code": "21", "name": "Huelva", "ccaa": "Andalucía", "lon": -6.94, "lat": 37.26, "n": 12, "real": -5.0, "nom": 10.24, "tension_lbl": "Bajo", "var_real": -6.29, "vut": 1.06, "vut_lbl": "Medio", "renta": 25899.0}, {"code": "22", "name": "Huesca", "ccaa": "Aragón", "lon": -0.41, "lat": 42.14, "n": 5, "real": -1.97, "nom": 13.75, "tension_lbl": "Bajo", "var_real": -5.14, "vut": 0.42, "vut_lbl": "Bajo", "renta": 30099.0}, {"code": "23", "name": "Jaén", "ccaa": "Andalucía", "lon": -3.79, "lat": 37.77, "n": 11, "real": -4.45, "nom": 10.88, "tension_lbl": "Bajo", "var_real": -6.15, "vut": 0.2, "vut_lbl": "Bajo", "renta": 24301.0}, {"code": "24", "name": "León", "ccaa": "Castilla y León", "lon": -5.57, "lat": 42.6, "n": 6, "real": -6.78, "nom": 8.17, "tension_lbl": "Bajo", "var_real": -6.37, "vut": 0.26, "vut_lbl": "Bajo", "renta": 26750.0}, {"code": "25", "name": "Lleida", "ccaa": "Cataluña", "lon": 0.62, "lat": 41.62, "n": 5, "real": -2.4, "nom": 13.26, "tension_lbl": "Bajo", "var_real": -5.25, "vut": 0.23, "vut_lbl": "Bajo", "renta": 29327.0}, {"code": "26", "name": "Rioja, La", "ccaa": "La Rioja", "lon": -2.45, "lat": 42.47, "n": 5, "real": -1.69, "nom": 14.08, "tension_lbl": "Bajo", "var_real": -5.65, "vut": 0.41, "vut_lbl": "Bajo", "renta": 29290.0}, {"code": "27", "name": "Lugo", "ccaa": "Galicia", "lon": -7.56, "lat": 43.01, "n": 6, "real": -5.65, "nom": 9.48, "tension_lbl": "Bajo", "var_real": -5.88, "vut": 1.27, "vut_lbl": "Medio", "renta": 26361.0}, {"code": "28", "name": "Madrid", "ccaa": "Comunidad de Madrid", "lon": -3.7, "lat": 40.42, "n": 47, "real": -0.57, "nom": 15.38, "tension_lbl": "Bajo", "var_real": -5.54, "vut": 0.22, "vut_lbl": "Bajo", "renta": 42302.0}, {"code": "29", "name": "Málaga", "ccaa": "Andalucía", "lon": -4.42, "lat": 36.72, "n": 19, "real": 2.65, "nom": 19.11, "tension_lbl": "Bajo", "var_real": -4.61, "vut": 4.06, "vut_lbl": "Crítico", "renta": 25515.0}, {"code": "30", "name": "Murcia", "ccaa": "Región de Murcia", "lon": -1.13, "lat": 37.99, "n": 29, "real": -2.61, "nom": 13.01, "tension_lbl": "Bajo", "var_real": -5.8, "vut": 0.67, "vut_lbl": "Medio", "renta": 25800.0}, {"code": "32", "name": "Ourense", "ccaa": "Galicia", "lon": -7.86, "lat": 42.34, "n": 5, "real": -7.09, "nom": 7.81, "tension_lbl": "Bajo", "var_real": -6.54, "vut": 0.19, "vut_lbl": "Bajo", "renta": 25270.0}, {"code": "33", "name": "Asturias", "ccaa": "Principado de Asturias", "lon": -5.85, "lat": 43.36, "n": 19, "real": -6.33, "nom": 8.7, "tension_lbl": "Bajo", "var_real": -6.32, "vut": 1.05, "vut_lbl": "Medio", "renta": 28011.0}, {"code": "34", "name": "Palencia", "ccaa": "Castilla y León", "lon": -4.53, "lat": 42.01, "n": 1, "real": -4.72, "nom": 10.56, "tension_lbl": "Bajo", "var_real": -6.54, "vut": 0.06, "vut_lbl": "Bajo", "renta": 28667.0}, {"code": "35", "name": "Las Palmas", "ccaa": "Canarias", "lon": -15.43, "lat": 28.12, "n": 22, "real": 0.33, "nom": 16.43, "tension_lbl": "Bajo", "var_real": -5.06, "vut": 6.4, "vut_lbl": "Crítico", "renta": 28823.0}, {"code": "36", "name": "Pontevedra", "ccaa": "Galicia", "lon": -8.64, "lat": 42.43, "n": 24, "real": -4.11, "nom": 11.27, "tension_lbl": "Bajo", "var_real": -5.59, "vut": 1.92, "vut_lbl": "Alto", "renta": 27995.0}, {"code": "37", "name": "Salamanca", "ccaa": "Castilla y León", "lon": -5.66, "lat": 40.97, "n": 4, "real": -6.84, "nom": 8.09, "tension_lbl": "Bajo", "var_real": -6.15, "vut": 0.46, "vut_lbl": "Bajo", "renta": 25733.0}, {"code": "38", "name": "Santa Cruz de Tenerife", "ccaa": "Canarias", "lon": -16.25, "lat": 28.46, "n": 20, "real": 1.21, "nom": 17.45, "tension_lbl": "Bajo", "var_real": -4.6, "vut": 3.83, "vut_lbl": "Alto", "renta": 27979.0}, {"code": "39", "name": "Cantabria", "ccaa": "Cantabria", "lon": -3.81, "lat": 43.46, "n": 10, "real": -3.73, "nom": 11.71, "tension_lbl": "Bajo", "var_real": -5.57, "vut": 1.06, "vut_lbl": "Medio", "renta": 30175.0}, {"code": "40", "name": "Segovia", "ccaa": "Castilla y León", "lon": -4.12, "lat": 40.95, "n": 1, "real": -3.9, "nom": 11.51, "tension_lbl": "Bajo", "var_real": -5.43, "vut": 0.44, "vut_lbl": "Bajo", "renta": 30600.0}, {"code": "41", "name": "Sevilla", "ccaa": "Andalucía", "lon": -5.98, "lat": 37.39, "n": 37, "real": -1.71, "nom": 14.06, "tension_lbl": "Bajo", "var_real": -5.86, "vut": 0.22, "vut_lbl": "Bajo", "renta": 26414.0}, {"code": "42", "name": "Soria", "ccaa": "Castilla y León", "lon": -2.47, "lat": 41.76, "n": 1, "real": -1.21, "nom": 14.64, "tension_lbl": "Bajo", "var_real": -5.53, "vut": 0.5, "vut_lbl": "Medio", "renta": 30784.0}, {"code": "43", "name": "Tarragona", "ccaa": "Cataluña", "lon": 1.25, "lat": 41.12, "n": 15, "real": -1.85, "nom": 13.89, "tension_lbl": "Bajo", "var_real": -5.25, "vut": 2.88, "vut_lbl": "Alto", "renta": 28896.0}, {"code": "44", "name": "Teruel", "ccaa": "Aragón", "lon": -1.11, "lat": 40.35, "n": 2, "real": -2.8, "nom": 12.79, "tension_lbl": "Bajo", "var_real": -5.49, "vut": 0.52, "vut_lbl": "Medio", "renta": 30619.0}, {"code": "45", "name": "Toledo", "ccaa": "Castilla-La Mancha", "lon": -4.03, "lat": 39.86, "n": 11, "real": 3.56, "nom": 20.17, "tension_lbl": "Bajo", "var_real": -4.85, "vut": 0.23, "vut_lbl": "Bajo", "renta": 27569.0}, {"code": "46", "name": "Valencia", "ccaa": "Comunitat Valenciana", "lon": -0.38, "lat": 39.47, "n": 51, "real": 1.48, "nom": 17.75, "tension_lbl": "Bajo", "var_real": -4.77, "vut": 0.42, "vut_lbl": "Bajo", "renta": 28742.0}, {"code": "47", "name": "Valladolid", "ccaa": "Castilla y León", "lon": -4.72, "lat": 41.65, "n": 4, "real": -2.47, "nom": 13.18, "tension_lbl": "Bajo", "var_real": -6.15, "vut": 0.1, "vut_lbl": "Bajo", "renta": 30560.0}, {"code": "49", "name": "Zamora", "ccaa": "Castilla y León", "lon": -5.74, "lat": 41.5, "n": 2, "real": -6.64, "nom": 8.34, "tension_lbl": "Bajo", "var_real": -6.86, "vut": 0.23, "vut_lbl": "Bajo", "renta": 25082.0}, {"code": "50", "name": "Zaragoza", "ccaa": "Aragón", "lon": -0.88, "lat": 41.65, "n": 6, "real": -2.97, "nom": 12.59, "tension_lbl": "Bajo", "var_real": -5.54, "vut": 0.14, "vut_lbl": "Bajo", "renta": 28765.0}, {"code": "51", "name": "Ceuta", "ccaa": "Ceuta", "lon": -5.32, "lat": 35.89, "n": 1, "real": -7.2, "nom": 7.68, "tension_lbl": "Bajo", "var_real": -7.09, "vut": 0.19, "vut_lbl": "Bajo", "renta": 36468.0}, {"code": "52", "name": "Melilla", "ccaa": "Melilla", "lon": -2.94, "lat": 35.29, "n": 1, "real": -7.78, "nom": 7.01, "tension_lbl": "Bajo", "var_real": -6.73, "vut": 0.16, "vut_lbl": "Bajo", "renta": 37420.0}], "2023": [{"code": "02", "name": "Albacete", "ccaa": "Castilla-La Mancha", "lon": -1.86, "lat": 38.99, "n": 6, "real": -6.92, "nom": 11.82, "tension_lbl": "Bajo", "var_real": -1.59, "vut": 0.14, "vut_lbl": "Bajo", "renta": 26335.0}, {"code": "03", "name": "Alicante", "ccaa": "Comunitat Valenciana", "lon": -0.48, "lat": 38.35, "n": 37, "real": -1.87, "nom": 17.89, "tension_lbl": "Bajo", "var_real": -0.71, "vut": 2.81, "vut_lbl": "Alto", "renta": 26030.0}, {"code": "04", "name": "Almería", "ccaa": "Andalucía", "lon": -2.46, "lat": 36.84, "n": 13, "real": -3.75, "nom": 15.62, "tension_lbl": "Bajo", "var_real": -1.57, "vut": 1.61, "vut_lbl": "Alto", "renta": 25566.0}, {"code": "05", "name": "Ávila", "ccaa": "Castilla y León", "lon": -4.7, "lat": 40.66, "n": 1, "real": -0.37, "nom": 19.68, "tension_lbl": "Bajo", "var_real": -0.42, "vut": 0.47, "vut_lbl": "Bajo", "renta": 29334.0}, {"code": "06", "name": "Badajoz", "ccaa": "Extremadura", "lon": -6.97, "lat": 38.88, "n": 8, "real": -5.94, "nom": 13.0, "tension_lbl": "Bajo", "var_real": -1.56, "vut": 0.17, "vut_lbl": "Bajo", "renta": 25730.0}, {"code": "07", "name": "Illes Balears", "ccaa": "Illes Balears", "lon": 2.95, "lat": 39.62, "n": 24, "real": 1.37, "nom": 21.77, "tension_lbl": "Bajo", "var_real": -0.32, "vut": 6.06, "vut_lbl": "Crítico", "renta": 36452.0}, {"code": "08", "name": "Barcelona", "ccaa": "Cataluña", "lon": 2.17, "lat": 41.39, "n": 81, "real": -0.49, "nom": 19.54, "tension_lbl": "Bajo", "var_real": -1.23, "vut": 0.4, "vut_lbl": "Bajo", "renta": 36673.0}, {"code": "09", "name": "Burgos", "ccaa": "Castilla y León", "lon": -3.7, "lat": 42.34, "n": 3, "real": -5.72, "nom": 13.26, "tension_lbl": "Bajo", "var_real": -1.35, "vut": 0.21, "vut_lbl": "Bajo", "renta": 30337.0}, {"code": "10", "name": "Cáceres", "ccaa": "Extremadura", "lon": -6.37, "lat": 39.47, "n": 4, "real": -5.41, "nom": 13.63, "tension_lbl": "Bajo", "var_real": -1.43, "vut": 0.22, "vut_lbl": "Bajo", "renta": 27011.0}, {"code": "11", "name": "Cádiz", "ccaa": "Andalucía", "lon": -6.29, "lat": 36.53, "n": 21, "real": -5.43, "nom": 13.61, "tension_lbl": "Bajo", "var_real": -1.71, "vut": 3.21, "vut_lbl": "Alto", "renta": 26345.0}, {"code": "12", "name": "Castellón", "ccaa": "Comunitat Valenciana", "lon": -0.04, "lat": 39.99, "n": 11, "real": -1.56, "nom": 18.26, "tension_lbl": "Bajo", "var_real": -0.46, "vut": 0.74, "vut_lbl": "Medio", "renta": 29474.0}, {"code": "13", "name": "Ciudad Real", "ccaa": "Castilla-La Mancha", "lon": -3.93, "lat": 38.99, "n": 12, "real": -5.42, "nom": 13.62, "tension_lbl": "Bajo", "var_real": -1.79, "vut": 0.12, "vut_lbl": "Bajo", "renta": 26476.0}, {"code": "14", "name": "Córdoba", "ccaa": "Andalucía", "lon": -4.78, "lat": 37.88, "n": 11, "real": -8.05, "nom": 10.46, "tension_lbl": "Bajo", "var_real": -2.42, "vut": 0.26, "vut_lbl": "Bajo", "renta": 24209.0}, {"code": "15", "name": "Coruña, A", "ccaa": "Galicia", "lon": -8.41, "lat": 43.36, "n": 20, "real": -6.58, "nom": 12.22, "tension_lbl": "Bajo", "var_real": -1.34, "vut": 0.62, "vut_lbl": "Medio", "renta": 30458.0}, {"code": "16", "name": "Cuenca", "ccaa": "Castilla-La Mancha", "lon": -2.13, "lat": 40.07, "n": 2, "real": 1.9, "nom": 22.41, "tension_lbl": "Bajo", "var_real": 0.07, "vut": 0.5, "vut_lbl": "Medio", "renta": 28860.0}, {"code": "17", "name": "Girona", "ccaa": "Cataluña", "lon": 2.82, "lat": 41.98, "n": 20, "real": -3.54, "nom": 15.88, "tension_lbl": "Bajo", "var_real": -1.23, "vut": 4.12, "vut_lbl": "Crítico", "renta": 31089.0}, {"code": "18", "name": "Granada", "ccaa": "Andalucía", "lon": -3.6, "lat": 37.18, "n": 19, "real": -1.47, "nom": 18.36, "tension_lbl": "Bajo", "var_real": -0.61, "vut": 0.7, "vut_lbl": "Medio", "renta": 26763.0}, {"code": "19", "name": "Guadalajara", "ccaa": "Castilla-La Mancha", "lon": -3.17, "lat": 40.63, "n": 5, "real": 0.32, "nom": 20.52, "tension_lbl": "Bajo", "var_real": -0.9, "vut": 0.1, "vut_lbl": "Bajo", "renta": 35599.0}, {"code": "21", "name": "Huelva", "ccaa": "Andalucía", "lon": -6.94, "lat": 37.26, "n": 12, "real": -7.09, "nom": 11.61, "tension_lbl": "Bajo", "var_real": -2.2, "vut": 1.1, "vut_lbl": "Medio", "renta": 26669.0}, {"code": "22", "name": "Huesca", "ccaa": "Aragón", "lon": -0.41, "lat": 42.14, "n": 5, "real": -3.12, "nom": 16.38, "tension_lbl": "Bajo", "var_real": -1.19, "vut": 0.4, "vut_lbl": "Bajo", "renta": 31048.0}, {"code": "23", "name": "Jaén", "ccaa": "Andalucía", "lon": -3.79, "lat": 37.77, "n": 11, "real": -7.47, "nom": 11.16, "tension_lbl": "Bajo", "var_real": -3.14, "vut": 0.25, "vut_lbl": "Bajo", "renta": 24871.0}, {"code": "24", "name": "León", "ccaa": "Castilla y León", "lon": -5.57, "lat": 42.6, "n": 6, "real": -8.72, "nom": 9.66, "tension_lbl": "Bajo", "var_real": -2.1, "vut": 0.31, "vut_lbl": "Bajo", "renta": 27409.0}, {"code": "25", "name": "Lleida", "ccaa": "Cataluña", "lon": 0.62, "lat": 41.62, "n": 5, "real": -3.22, "nom": 16.26, "tension_lbl": "Bajo", "var_real": -0.84, "vut": 0.21, "vut_lbl": "Bajo", "renta": 29885.0}, {"code": "26", "name": "Rioja, La", "ccaa": "La Rioja", "lon": -2.45, "lat": 42.47, "n": 5, "real": -2.71, "nom": 16.87, "tension_lbl": "Bajo", "var_real": -1.03, "vut": 0.41, "vut_lbl": "Bajo", "renta": 30076.0}, {"code": "27", "name": "Lugo", "ccaa": "Galicia", "lon": -7.56, "lat": 43.01, "n": 6, "real": -6.97, "nom": 11.75, "tension_lbl": "Bajo", "var_real": -1.4, "vut": 1.31, "vut_lbl": "Medio", "renta": 27291.0}, {"code": "28", "name": "Madrid", "ccaa": "Comunidad de Madrid", "lon": -3.7, "lat": 40.42, "n": 47, "real": -1.76, "nom": 18.02, "tension_lbl": "Bajo", "var_real": -1.2, "vut": 0.22, "vut_lbl": "Bajo", "renta": 43568.0}, {"code": "29", "name": "Málaga", "ccaa": "Andalucía", "lon": -4.42, "lat": 36.72, "n": 19, "real": 2.22, "nom": 22.79, "tension_lbl": "Bajo", "var_real": -0.41, "vut": 4.04, "vut_lbl": "Crítico", "renta": 27399.0}, {"code": "30", "name": "Murcia", "ccaa": "Región de Murcia", "lon": -1.13, "lat": 37.99, "n": 29, "real": -4.2, "nom": 15.08, "tension_lbl": "Bajo", "var_real": -1.65, "vut": 0.71, "vut_lbl": "Medio", "renta": 26767.0}, {"code": "32", "name": "Ourense", "ccaa": "Galicia", "lon": -7.86, "lat": 42.34, "n": 5, "real": -9.4, "nom": 8.83, "tension_lbl": "Bajo", "var_real": -2.48, "vut": 0.21, "vut_lbl": "Bajo", "renta": 26229.0}, {"code": "33", "name": "Asturias", "ccaa": "Principado de Asturias", "lon": -5.85, "lat": 43.36, "n": 19, "real": -8.32, "nom": 10.14, "tension_lbl": "Bajo", "var_real": -2.14, "vut": 0.97, "vut_lbl": "Medio", "renta": 28721.0}, {"code": "34", "name": "Palencia", "ccaa": "Castilla y León", "lon": -4.53, "lat": 42.01, "n": 1, "real": -6.62, "nom": 12.18, "tension_lbl": "Bajo", "var_real": -1.96, "vut": 0.08, "vut_lbl": "Bajo", "renta": 29284.0}, {"code": "35", "name": "Las Palmas", "ccaa": "Canarias", "lon": -15.43, "lat": 28.12, "n": 22, "real": -0.73, "nom": 19.25, "tension_lbl": "Bajo", "var_real": -1.07, "vut": 6.29, "vut_lbl": "Crítico", "renta": 30679.0}, {"code": "36", "name": "Pontevedra", "ccaa": "Galicia", "lon": -8.64, "lat": 42.43, "n": 24, "real": -5.27, "nom": 13.8, "tension_lbl": "Bajo", "var_real": -1.22, "vut": 2.02, "vut_lbl": "Alto", "renta": 28970.0}, {"code": "37", "name": "Salamanca", "ccaa": "Castilla y León", "lon": -5.66, "lat": 40.97, "n": 4, "real": -8.34, "nom": 10.11, "tension_lbl": "Bajo", "var_real": -1.62, "vut": 0.51, "vut_lbl": "Medio", "renta": 26470.0}, {"code": "38", "name": "Santa Cruz de Tenerife", "ccaa": "Canarias", "lon": -16.25, "lat": 28.46, "n": 20, "real": 0.78, "nom": 21.07, "tension_lbl": "Bajo", "var_real": -0.43, "vut": 4.01, "vut_lbl": "Crítico", "renta": 29720.0}, {"code": "39", "name": "Cantabria", "ccaa": "Cantabria", "lon": -3.81, "lat": 43.46, "n": 10, "real": -4.8, "nom": 14.37, "tension_lbl": "Bajo", "var_real": -1.1, "vut": 1.13, "vut_lbl": "Medio", "renta": 30832.0}, {"code": "40", "name": "Segovia", "ccaa": "Castilla y León", "lon": -4.12, "lat": 40.95, "n": 1, "real": -4.96, "nom": 14.17, "tension_lbl": "Bajo", "var_real": -1.09, "vut": 0.39, "vut_lbl": "Bajo", "renta": 31373.0}, {"code": "41", "name": "Sevilla", "ccaa": "Andalucía", "lon": -5.98, "lat": 37.39, "n": 37, "real": -3.38, "nom": 16.07, "tension_lbl": "Bajo", "var_real": -1.7, "vut": 0.23, "vut_lbl": "Bajo", "renta": 27452.0}, {"code": "42", "name": "Soria", "ccaa": "Castilla y León", "lon": -2.47, "lat": 41.76, "n": 1, "real": -1.79, "nom": 17.98, "tension_lbl": "Bajo", "var_real": -0.61, "vut": 0.44, "vut_lbl": "Bajo", "renta": 31454.0}, {"code": "43", "name": "Tarragona", "ccaa": "Cataluña", "lon": 1.25, "lat": 41.12, "n": 15, "real": -2.9, "nom": 16.65, "tension_lbl": "Bajo", "var_real": -1.08, "vut": 2.99, "vut_lbl": "Alto", "renta": 29726.0}, {"code": "44", "name": "Teruel", "ccaa": "Aragón", "lon": -1.11, "lat": 40.35, "n": 2, "real": -4.04, "nom": 15.27, "tension_lbl": "Bajo", "var_real": -1.28, "vut": 0.52, "vut_lbl": "Medio", "renta": 31128.0}, {"code": "45", "name": "Toledo", "ccaa": "Castilla-La Mancha", "lon": -4.03, "lat": 39.86, "n": 11, "real": 3.59, "nom": 24.44, "tension_lbl": "Bajo", "var_real": 0.04, "vut": 0.22, "vut_lbl": "Bajo", "renta": 28493.0}, {"code": "46", "name": "Valencia", "ccaa": "Comunitat Valenciana", "lon": -0.38, "lat": 39.47, "n": 51, "real": 1.5, "nom": 21.94, "tension_lbl": "Bajo", "var_real": -0.0, "vut": 0.48, "vut_lbl": "Bajo", "renta": 29700.0}, {"code": "47", "name": "Valladolid", "ccaa": "Castilla y León", "lon": -4.72, "lat": 41.65, "n": 4, "real": -3.91, "nom": 15.44, "tension_lbl": "Bajo", "var_real": -1.48, "vut": 0.11, "vut_lbl": "Bajo", "renta": 31275.0}, {"code": "49", "name": "Zamora", "ccaa": "Castilla y León", "lon": -5.74, "lat": 41.5, "n": 2, "real": -8.39, "nom": 10.06, "tension_lbl": "Bajo", "var_real": -1.86, "vut": 0.26, "vut_lbl": "Bajo", "renta": 25738.0}, {"code": "50", "name": "Zaragoza", "ccaa": "Aragón", "lon": -0.88, "lat": 41.65, "n": 6, "real": -4.51, "nom": 14.71, "tension_lbl": "Bajo", "var_real": -1.59, "vut": 0.14, "vut_lbl": "Bajo", "renta": 29445.0}, {"code": "51", "name": "Ceuta", "ccaa": "Ceuta", "lon": -5.32, "lat": 35.89, "n": 1, "real": -9.65, "nom": 8.54, "tension_lbl": "Bajo", "var_real": -2.64, "vut": 0.17, "vut_lbl": "Bajo", "renta": 37382.0}, {"code": "52", "name": "Melilla", "ccaa": "Melilla", "lon": -2.94, "lat": 35.29, "n": 1, "real": -10.57, "nom": 7.43, "tension_lbl": "Bajo", "var_real": -3.02, "vut": 0.18, "vut_lbl": "Bajo", "renta": 38283.0}], "2024": [{"code": "02", "name": "Albacete", "ccaa": "Castilla-La Mancha", "lon": -1.86, "lat": 38.99, "n": 6, "real": -7.05, "nom": 14.77, "tension_lbl": "Bajo", "var_real": -0.15, "vut": 0.21, "vut_lbl": "Bajo", "renta": 27020.0}, {"code": "03", "name": "Alicante", "ccaa": "Comunitat Valenciana", "lon": -0.48, "lat": 38.35, "n": 37, "real": -0.58, "nom": 22.75, "tension_lbl": "Alto", "var_real": 1.31, "vut": 3.26, "vut_lbl": "Alto", "renta": 26840.0}, {"code": "04", "name": "Almería", "ccaa": "Andalucía", "lon": -2.46, "lat": 36.84, "n": 13, "real": -3.34, "nom": 19.35, "tension_lbl": "Moderado", "var_real": 0.43, "vut": 1.78, "vut_lbl": "Alto", "renta": 26345.0}, {"code": "05", "name": "Ávila", "ccaa": "Castilla y León", "lon": -4.7, "lat": 40.66, "n": 1, "real": 1.09, "nom": 24.82, "tension_lbl": "Alto", "var_real": 1.49, "vut": 0.56, "vut_lbl": "Medio", "renta": 30247.0}, {"code": "06", "name": "Badajoz", "ccaa": "Extremadura", "lon": -6.97, "lat": 38.88, "n": 8, "real": -5.71, "nom": 16.41, "tension_lbl": "Bajo", "var_real": 0.24, "vut": 0.23, "vut_lbl": "Bajo", "renta": 26547.0}, {"code": "07", "name": "Illes Balears", "ccaa": "Illes Balears", "lon": 2.95, "lat": 39.62, "n": 24, "real": 2.43, "nom": 26.48, "tension_lbl": "Alto", "var_real": 1.06, "vut": 6.08, "vut_lbl": "Crítico", "renta": 37820.0}, {"code": "08", "name": "Barcelona", "ccaa": "Cataluña", "lon": 2.17, "lat": 41.39, "n": 81, "real": -0.49, "nom": 22.86, "tension_lbl": "Bajo", "var_real": 0.01, "vut": 0.48, "vut_lbl": "Bajo", "renta": 37591.0}, {"code": "09", "name": "Burgos", "ccaa": "Castilla y León", "lon": -3.7, "lat": 42.34, "n": 3, "real": -5.75, "nom": 16.37, "tension_lbl": "Bajo", "var_real": -0.01, "vut": 0.27, "vut_lbl": "Bajo", "renta": 31035.0}, {"code": "10", "name": "Cáceres", "ccaa": "Extremadura", "lon": -6.37, "lat": 39.47, "n": 4, "real": -4.93, "nom": 17.38, "tension_lbl": "Moderado", "var_real": 0.52, "vut": 0.27, "vut_lbl": "Bajo", "renta": 27684.0}, {"code": "11", "name": "Cádiz", "ccaa": "Andalucía", "lon": -6.29, "lat": 36.53, "n": 21, "real": -5.12, "nom": 17.14, "tension_lbl": "Moderado", "var_real": 0.34, "vut": 3.6, "vut_lbl": "Alto", "renta": 26942.0}, {"code": "12", "name": "Castellón", "ccaa": "Comunitat Valenciana", "lon": -0.04, "lat": 39.99, "n": 11, "real": -0.25, "nom": 23.16, "tension_lbl": "Alto", "var_real": 1.34, "vut": 0.94, "vut_lbl": "Medio", "renta": 30026.0}, {"code": "13", "name": "Ciudad Real", "ccaa": "Castilla-La Mancha", "lon": -3.93, "lat": 38.99, "n": 12, "real": -5.23, "nom": 17.01, "tension_lbl": "Bajo", "var_real": 0.22, "vut": 0.16, "vut_lbl": "Bajo", "renta": 27297.0}, {"code": "14", "name": "Córdoba", "ccaa": "Andalucía", "lon": -4.78, "lat": 37.88, "n": 11, "real": -8.64, "nom": 12.8, "tension_lbl": "Bajo", "var_real": -0.68, "vut": 0.29, "vut_lbl": "Bajo", "renta": 25204.0}, {"code": "15", "name": "Coruña, A", "ccaa": "Galicia", "lon": -8.41, "lat": 43.36, "n": 20, "real": -5.72, "nom": 16.4, "tension_lbl": "Moderado", "var_real": 0.93, "vut": 0.77, "vut_lbl": "Medio", "renta": 31151.0}, {"code": "16", "name": "Cuenca", "ccaa": "Castilla-La Mancha", "lon": -2.13, "lat": 40.07, "n": 2, "real": 3.61, "nom": 27.93, "tension_lbl": "Alto", "var_real": 1.69, "vut": 0.56, "vut_lbl": "Medio", "renta": 29340.0}, {"code": "17", "name": "Girona", "ccaa": "Cataluña", "lon": 2.82, "lat": 41.98, "n": 20, "real": -3.38, "nom": 19.3, "tension_lbl": "Bajo", "var_real": 0.17, "vut": 4.42, "vut_lbl": "Crítico", "renta": 31950.0}, {"code": "18", "name": "Granada", "ccaa": "Andalucía", "lon": -3.6, "lat": 37.18, "n": 19, "real": -0.37, "nom": 23.01, "tension_lbl": "Alto", "var_real": 1.12, "vut": 0.86, "vut_lbl": "Medio", "renta": 27476.0}, {"code": "19", "name": "Guadalajara", "ccaa": "Castilla-La Mancha", "lon": -3.17, "lat": 40.63, "n": 5, "real": 1.49, "nom": 25.3, "tension_lbl": "Alto", "var_real": 1.16, "vut": 0.16, "vut_lbl": "Bajo", "renta": 36393.0}, {"code": "21", "name": "Huelva", "ccaa": "Andalucía", "lon": -6.94, "lat": 37.26, "n": 12, "real": -7.39, "nom": 14.35, "tension_lbl": "Bajo", "var_real": -0.33, "vut": 1.25, "vut_lbl": "Medio", "renta": 27504.0}, {"code": "22", "name": "Huesca", "ccaa": "Aragón", "lon": -0.41, "lat": 42.14, "n": 5, "real": -2.89, "nom": 19.91, "tension_lbl": "Moderado", "var_real": 0.26, "vut": 0.49, "vut_lbl": "Bajo", "renta": 31790.0}, {"code": "23", "name": "Jaén", "ccaa": "Andalucía", "lon": -3.79, "lat": 37.77, "n": 11, "real": -7.85, "nom": 13.78, "tension_lbl": "Bajo", "var_real": -0.39, "vut": 0.29, "vut_lbl": "Bajo", "renta": 25960.0}, {"code": "24", "name": "León", "ccaa": "Castilla y León", "lon": -5.57, "lat": 42.6, "n": 6, "real": -8.56, "nom": 12.9, "tension_lbl": "Bajo", "var_real": 0.19, "vut": 0.38, "vut_lbl": "Bajo", "renta": 28121.0}, {"code": "25", "name": "Lleida", "ccaa": "Cataluña", "lon": 0.62, "lat": 41.62, "n": 5, "real": -2.64, "nom": 20.21, "tension_lbl": "Moderado", "var_real": 0.63, "vut": 0.24, "vut_lbl": "Bajo", "renta": 30703.0}, {"code": "26", "name": "Rioja, La", "ccaa": "La Rioja", "lon": -2.45, "lat": 42.47, "n": 5, "real": -2.22, "nom": 20.74, "tension_lbl": "Moderado", "var_real": 0.54, "vut": 0.48, "vut_lbl": "Bajo", "renta": 31062.0}, {"code": "27", "name": "Lugo", "ccaa": "Galicia", "lon": -7.56, "lat": 43.01, "n": 6, "real": -5.96, "nom": 16.11, "tension_lbl": "Alto", "var_real": 1.1, "vut": 1.56, "vut_lbl": "Alto", "renta": 27795.0}, {"code": "28", "name": "Madrid", "ccaa": "Comunidad de Madrid", "lon": -3.7, "lat": 40.42, "n": 47, "real": -1.35, "nom": 21.81, "tension_lbl": "Moderado", "var_real": 0.43, "vut": 0.28, "vut_lbl": "Bajo", "renta": 45052.0}, {"code": "29", "name": "Málaga", "ccaa": "Andalucía", "lon": -4.42, "lat": 36.72, "n": 19, "real": 4.26, "nom": 28.73, "tension_lbl": "Crítico", "var_real": 2.0, "vut": 4.89, "vut_lbl": "Crítico", "renta": 28209.0}, {"code": "30", "name": "Murcia", "ccaa": "Región de Murcia", "lon": -1.13, "lat": 37.99, "n": 29, "real": -3.82, "nom": 18.76, "tension_lbl": "Moderado", "var_real": 0.41, "vut": 0.88, "vut_lbl": "Medio", "renta": 27576.0}, {"code": "32", "name": "Ourense", "ccaa": "Galicia", "lon": -7.86, "lat": 42.34, "n": 5, "real": -9.36, "nom": 11.91, "tension_lbl": "Bajo", "var_real": 0.09, "vut": 0.28, "vut_lbl": "Bajo", "renta": 26973.0}, {"code": "33", "name": "Asturias", "ccaa": "Principado de Asturias", "lon": -5.85, "lat": 43.36, "n": 19, "real": -8.65, "nom": 12.79, "tension_lbl": "Bajo", "var_real": -0.34, "vut": 1.22, "vut_lbl": "Medio", "renta": 29291.0}, {"code": "34", "name": "Palencia", "ccaa": "Castilla y León", "lon": -4.53, "lat": 42.01, "n": 1, "real": -6.81, "nom": 15.06, "tension_lbl": "Bajo", "var_real": -0.17, "vut": 0.11, "vut_lbl": "Bajo", "renta": 30129.0}, {"code": "35", "name": "Las Palmas", "ccaa": "Canarias", "lon": -15.43, "lat": 28.12, "n": 22, "real": -0.03, "nom": 23.43, "tension_lbl": "Moderado", "var_real": 0.72, "vut": 6.99, "vut_lbl": "Crítico", "renta": 32015.0}, {"code": "36", "name": "Pontevedra", "ccaa": "Galicia", "lon": -8.64, "lat": 42.43, "n": 24, "real": -5.03, "nom": 17.26, "tension_lbl": "Bajo", "var_real": 0.25, "vut": 2.43, "vut_lbl": "Alto", "renta": 29805.0}, {"code": "37", "name": "Salamanca", "ccaa": "Castilla y León", "lon": -5.66, "lat": 40.97, "n": 4, "real": -8.02, "nom": 13.57, "tension_lbl": "Moderado", "var_real": 0.37, "vut": 0.62, "vut_lbl": "Medio", "renta": 27141.0}, {"code": "38", "name": "Santa Cruz de Tenerife", "ccaa": "Canarias", "lon": -16.25, "lat": 28.46, "n": 20, "real": 2.11, "nom": 26.07, "tension_lbl": "Alto", "var_real": 1.33, "vut": 4.82, "vut_lbl": "Crítico", "renta": 30880.0}, {"code": "39", "name": "Cantabria", "ccaa": "Cantabria", "lon": -3.81, "lat": 43.46, "n": 10, "real": -4.33, "nom": 18.13, "tension_lbl": "Moderado", "var_real": 0.51, "vut": 1.45, "vut_lbl": "Medio", "renta": 31800.0}, {"code": "40", "name": "Segovia", "ccaa": "Castilla y León", "lon": -4.12, "lat": 40.95, "n": 1, "real": -4.28, "nom": 18.19, "tension_lbl": "Moderado", "var_real": 0.71, "vut": 0.59, "vut_lbl": "Medio", "renta": 32324.0}, {"code": "41", "name": "Sevilla", "ccaa": "Andalucía", "lon": -5.98, "lat": 37.39, "n": 37, "real": -3.08, "nom": 19.66, "tension_lbl": "Moderado", "var_real": 0.33, "vut": 0.31, "vut_lbl": "Bajo", "renta": 28366.0}, {"code": "42", "name": "Soria", "ccaa": "Castilla y León", "lon": -2.47, "lat": 41.76, "n": 1, "real": -1.19, "nom": 22.0, "tension_lbl": "Moderado", "var_real": 0.61, "vut": 0.63, "vut_lbl": "Medio", "renta": 32213.0}, {"code": "43", "name": "Tarragona", "ccaa": "Cataluña", "lon": 1.25, "lat": 41.12, "n": 15, "real": -2.36, "nom": 20.56, "tension_lbl": "Moderado", "var_real": 0.57, "vut": 3.24, "vut_lbl": "Alto", "renta": 30246.0}, {"code": "44", "name": "Teruel", "ccaa": "Aragón", "lon": -1.11, "lat": 40.35, "n": 2, "real": -3.07, "nom": 19.68, "tension_lbl": "Moderado", "var_real": 1.0, "vut": 0.71, "vut_lbl": "Medio", "renta": 32020.0}, {"code": "45", "name": "Toledo", "ccaa": "Castilla-La Mancha", "lon": -4.03, "lat": 39.86, "n": 11, "real": 4.61, "nom": 29.16, "tension_lbl": "Moderado", "var_real": 0.98, "vut": 0.29, "vut_lbl": "Bajo", "renta": 29226.0}, {"code": "46", "name": "Valencia", "ccaa": "Comunitat Valenciana", "lon": -0.38, "lat": 39.47, "n": 51, "real": 3.55, "nom": 27.85, "tension_lbl": "Crítico", "var_real": 2.01, "vut": 0.65, "vut_lbl": "Medio", "renta": 30405.0}, {"code": "47", "name": "Valladolid", "ccaa": "Castilla y León", "lon": -4.72, "lat": 41.65, "n": 4, "real": -4.02, "nom": 18.51, "tension_lbl": "Bajo", "var_real": -0.12, "vut": 0.15, "vut_lbl": "Bajo", "renta": 32241.0}, {"code": "49", "name": "Zamora", "ccaa": "Castilla y León", "lon": -5.74, "lat": 41.5, "n": 2, "real": -8.62, "nom": 12.83, "tension_lbl": "Bajo", "var_real": -0.22, "vut": 0.32, "vut_lbl": "Bajo", "renta": 26458.0}, {"code": "50", "name": "Zaragoza", "ccaa": "Aragón", "lon": -0.88, "lat": 41.65, "n": 6, "real": -4.18, "nom": 18.31, "tension_lbl": "Moderado", "var_real": 0.35, "vut": 0.19, "vut_lbl": "Bajo", "renta": 30362.0}, {"code": "51", "name": "Ceuta", "ccaa": "Ceuta", "lon": -5.32, "lat": 35.89, "n": 1, "real": -10.76, "nom": 10.19, "tension_lbl": "Bajo", "var_real": -1.24, "vut": 0.19, "vut_lbl": "Bajo", "renta": 38578.0}, {"code": "52", "name": "Melilla", "ccaa": "Melilla", "lon": -2.94, "lat": 35.29, "n": 1, "real": -11.91, "nom": 8.77, "tension_lbl": "Bajo", "var_real": -1.43, "vut": 0.19, "vut_lbl": "Bajo", "renta": 38754.0}]};
-    const NAT_STATS = {"2021": {"ipc": 107.05, "real_diff": 4.16, "nom_diff": 11.5, "munis_over_100": 592, "total_munis": 680}, "2022": {"ipc": 116.04, "real_diff": -1.52, "nom_diff": 14.28, "munis_over_100": 251, "total_munis": 680}, "2023": {"ipc": 120.13, "real_diff": -2.65, "nom_diff": 16.95, "munis_over_100": 179, "total_munis": 680}, "2024": {"ipc": 123.47, "real_diff": -2.04, "nom_diff": 20.95, "munis_over_100": 212, "total_munis": 680}};
-
-    let currentYear = "2024";
-    let currentMetric = "real";
-    const chart = echarts.init(document.getElementById("map-container"));
-
-    const SPAIN_GEOJSON_URL = "https://raw.githubusercontent.com/codeforgermany/click_that_hood/main/public/data/spain-provinces.geojson";
-
-    fetch(SPAIN_GEOJSON_URL)
-      .then(res => {
-        if (!res.ok) throw new Error("No se pudo cargar el GeoJSON");
-        return res.json();
-      })
-      .then(geoJson => {
-        echarts.registerMap("spain_prov", geoJson);
-        render();
-      })
-      .catch(() => {
-        document.getElementById("status-msg").textContent =
-          "Aviso: no se pudo cargar el contorno de provincias desde internet; mostrando coordenadas.";
-        render();
-      });
-
-    function fmt(num, dec = 2) {
-      return Number(num).toLocaleString("es-ES", {
-        minimumFractionDigits: dec,
-        maximumFractionDigits: dec
-      });
-    }
-
-    function fmtSigned(num, dec = 2) {
-      const s = num > 0 ? "+" : (num < 0 ? "−" : "");
-      return `${s}${fmt(Math.abs(num), dec)} %`;
-    }
-
-    function render() {
-      const rows = [...DATA_BY_YEAR[currentYear]];
-      const nat = NAT_STATS[currentYear];
-      const sorted = rows.sort((a, b) => b[currentMetric] - a[currentMetric]);
-      const top = sorted[0];
-
-      document.getElementById("kpi-year").textContent = currentYear;
-      document.getElementById("kpi-ipc").textContent = `IPC (Base 2015 = 100): ${fmt(nat.ipc)}`;
-      document.getElementById("kpi-avg").textContent =
-        currentMetric === "real" ? fmtSigned(nat.real_diff) : fmtSigned(nat.nom_diff);
-      document.getElementById("kpi-avg-hint").textContent =
-        currentMetric === "real" ? "Alquiler Real − 100 (vs. 2015)" : "Alquiler Nominal − 100 (vs. 2015)";
-      const pctOver = ((nat.munis_over_100 / nat.total_munis) * 100).toFixed(1).replace(".", ",");
-      document.getElementById("kpi-over").textContent = `${nat.munis_over_100} (${pctOver}%)`;
-      document.getElementById("kpi-top").textContent = top.name;
-      document.getElementById("kpi-top-hint").textContent =
-        `${fmtSigned(top[currentMetric])} · ${top.n} munis`;
-
-      document.getElementById("table-year").textContent = currentYear;
-      document.getElementById("table-metric").textContent =
-        currentMetric === "real" ? "Real deflactado IPC" : "Nominal sin IPC";
-
-      document.getElementById("ranking-body").innerHTML = sorted.slice(0, 12).map((r, i) => {
-        const val = r[currentMetric];
-        const cls = val > 0 ? "badge-pos" : "badge-neg";
-        return `
-          <tr>
-            <td>${i + 1}</td>
-            <td><strong>${r.name}</strong></td>
-            <td class="num"><span class="${cls}">${fmtSigned(val)}</span></td>
-            <td class="num">${fmt(r.renta, 0)} €</td>
-            <td class="num">${fmt(r.vut)}%</td>
-          </tr>
-        `;
-      }).join("");
-
-      const values = rows.map(r => r[currentMetric]);
-      const absMax = Math.ceil(Math.max(...values.map(v => Math.abs(v))));
-      const minRange = currentMetric === "real" ? -absMax : 0;
-      const maxRange = absMax;
-
-      const scatterData = rows.map(r => ({
-        name: r.name,
-        value: [r.lon, r.lat, r[currentMetric]],
-        meta: r
-      }));
-
-      chart.setOption({
-        tooltip: {
-          trigger: "item",
-          backgroundColor: "rgba(15, 23, 42, 0.95)",
-          borderWidth: 0,
-          textStyle: { color: "#f8fafc", fontSize: 12.5 },
-          formatter: function(p) {
-            if (!p.data || !p.data.meta) return p.name;
-            const m = p.data.meta;
-            const val = m[currentMetric];
-            const colorTxt = val > 0 ? "#fca5a5" : "#5eead4";
-            return `
-              <div style="font-weight:700;font-size:13.5px;margin-bottom:5px;">
-                ${m.name} <span style="font-weight:400;color:#cbd5e1;">(${m.n} munis)</span>
-              </div>
-              <div>Alquiler vs. IPC (2015): <strong style="color:${colorTxt}">${fmtSigned(val)}</strong></div>
-              <div>Tensión anual alquiler: <strong>${m.tension_lbl}</strong> (${fmtSigned(m.var_real)})</div>
-              <div>Renta media real hogar: <strong>${fmt(m.renta, 0)} €</strong> <span style="color:#94a3b8;">(€ 2015)</span></div>
-              <div>Presión turística (VUT): <strong>${fmt(m.vut)}%</strong> · <strong>${m.vut_lbl}</strong></div>
-            `;
-          }
-        },
-        visualMap: {
-          min: minRange,
-          max: maxRange,
-          calculable: true,
-          orient: "vertical",
-          right: 6,
-          top: "center",
-          text: [`+${maxRange}%`, minRange < 0 ? `−${Math.abs(minRange)}%` : "0%"],
-          inRange: {
-            color: currentMetric === "real"
-              ? ["#0f766e", "#5eead4", "#f8fafc", "#fca5a5", "#b91c1c"]
-              : ["#f8fafc", "#fca5a5", "#ef4444", "#b91c1c", "#7f1d1d"]
-          },
-          textStyle: { color: "#334155", fontSize: 11 }
-        },
-        geo: {
-          map: "spain_prov",
-          roam: true,
-          zoom: 1.15,
-          center: [-3.7, 40.0],
-          itemStyle: {
-            areaColor: "#f1f5f9",
-            borderColor: "#94a3b8",
-            borderWidth: 0.7
-          },
-          emphasis: {
-            itemStyle: { areaColor: "#e2e8f0" },
-            label: { show: false }
-          }
-        },
-        series: [
-          {
-            name: "Alquiler vs. IPC",
-            type: "scatter",
-            coordinateSystem: "geo",
-            data: scatterData,
-            symbolSize: function(val) {
-              const mag = Math.abs(val[2]);
-              const maxMag = Math.max(1, absMax);
-              return 10 + (mag / maxMag) * 24;
-            },
-            itemStyle: {
-              borderColor: "#0f172a",
-              borderWidth: 0.85,
-              opacity: 0.92
-            },
-            emphasis: {
-              scale: 1.25,
-              itemStyle: { borderColor: "#0f172a", borderWidth: 2 }
-            }
-          }
-        ]
-      }, true);
-    }
-
-    document.querySelectorAll("button[data-year]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("button[data-year]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentYear = btn.dataset.year;
-        render();
-      });
-    });
-
-    document.querySelectorAll("button[data-metric]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("button[data-metric]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentMetric = btn.dataset.metric;
-        render();
-      });
-    });
-
-    window.addEventListener("resize", () => chart.resize());
-  </script>
 </body>
 </html>
