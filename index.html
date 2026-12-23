@@ -69,18 +69,33 @@
     </p>
   </header>
 
-  <!-- PREGUNTA 1 -->
-  <section id="pregunta-1">
-    <h2>1. ¿En qué provincias el alquiler ha subido más que la inflación desde 2015?</h2>
-    <p>
-     En <strong>rojo</strong> destacan las provincias donde el alquiler se ha encarecido más que el coste de la vida y en
-      <strong>verde azulado</strong> aquellas donde ha quedado por debajo.
-    </p>
+<!-- PREGUNTA 1 -->
+<section id="pregunta-1">
+  <h2>1. ¿En qué provincias el alquiler ha subido más que la inflación desde 2015?</h2>
+  <p>
+    En <strong>rojo</strong> destacan las provincias donde el alquiler acumulado desde 2015 se ha encarecido más que el coste de la vida (IPC), y en
+    <strong>verde azulado</strong> aquellas donde ha quedado por debajo. Utiliza el selector superior para comparar la evolución entre 2021 y 2024.
+  </p>
 
-    <div class="hueco-grafico">
-      Aquí pegaremos el código <iframe> del Mapa de España hecho en Flourish
-    </div>
-  </section>
+  <div class="flourish-embed flourish-map" data-src="visualisation/31317438">
+    <script src="https://public.flourish.studio/resources/embed.js"></script>
+    <noscript>
+      <img src="https://public.flourish.studio/visualisation/31317438/thumbnail" width="100%" alt="Mapa coroplético de la evolución del alquiler frente al IPC por provincias (2021-2024)" />
+    </noscript>
+  </div>
+  <div class="flourish-fallback" data-for="visualisation/31317438">
+    <a href="https://public.flourish.studio/visualisation/31317438/visualisation.json?ref=embed-script">
+      https://public.flourish.studio/visualisation/31317438/visualisation.json?ref=embed-script
+    </a>
+  </div>
+
+  <p>
+    <strong>Lectura principal:</strong> En <strong>2021</strong>, tras años de inflación contenida y el frenazo de precios de 2020 por la pandemia, el alquiler superaba al IPC en casi todo el país. A partir de <strong>2022</strong> el escenario se invierte: el repunte inflacionario, sumado al peso de los contratos vigentes y a los topes temporales de actualización, hace que el mapa vire al verde azulado, especialmente en el <strong>noroeste</strong> (Galicia, Asturias, León, Zamora) y parte del interior. Solo un núcleo reducido de mercados más tensionados —<strong>Madrid, Toledo, Valencia, Málaga, Baleares y Canarias</strong>— se mantiene en rojo o regresa a terreno positivo en <strong>2024</strong>.
+  </p>
+  <p style="font-size: 0.9em; color: #555;">
+    <em>Fuente: elaboración propia a partir de datos del INE (IPVA e IPC). Las provincias de Álava, Guipúzcoa, Vizcaya y Navarra aparecen sin datos al no estar cubiertas por el Índice de Precios de la Vivienda en Alquiler del INE.</em>
+  </p>
+</section>
 
   <footer>
     Fuente: Elaboración propia a partir de datos del INE (2021–2024) · Práctica de Visualización de Datos (UOC)
