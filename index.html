@@ -38,7 +38,6 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.65;
       overflow-x: hidden;
-      /* Sutil cuadrícula de plano editorial */
       background-image:
         linear-gradient(to right, rgba(20, 20, 19, 0.035) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(20, 20, 19, 0.035) 1px, transparent 1px);
@@ -52,7 +51,7 @@
       left: 0;
       right: 0;
       z-index: 100;
-      background: rgba(243, 239, 230, 0.9);
+      background: rgba(243, 239, 230, 0.92);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--ink);
       display: flex;
@@ -92,15 +91,15 @@
       color: var(--crimson);
     }
 
-    /* ========== PORTADA ASIMÉTRICA EDITORIAL ========== */
+    /* ========== PORTADA COMPACTA EDITORIAL ========== */
     .hero {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 7.5rem 2rem 4rem;
+      padding: 5.5rem 2rem 2.75rem;
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
-      gap: 3rem;
-      align-items: end;
+      gap: 2.5rem;
+      align-items: center;
       border-bottom: 2px solid var(--ink);
     }
 
@@ -114,7 +113,7 @@
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--crimson);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     .kicker::before {
@@ -127,12 +126,12 @@
 
     .hero h1 {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(2.6rem, 5.4vw, 4.7rem);
+      font-size: clamp(2.3rem, 4.6vw, 4rem);
       font-weight: 900;
-      line-height: 1.03;
+      line-height: 1.05;
       letter-spacing: -0.03em;
       color: var(--ink);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
     }
 
     .hero h1 em {
@@ -142,7 +141,7 @@
     }
 
     .hero-lead {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: var(--ink-soft);
       max-width: 620px;
       line-height: 1.65;
@@ -153,7 +152,7 @@
       background: var(--paper-card);
       border: 1.5px solid var(--ink);
       box-shadow: 6px 6px 0 var(--ink);
-      padding: 1.5rem;
+      padding: 1.35rem 1.5rem;
     }
 
     .dossier-title {
@@ -162,20 +161,20 @@
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--ink-soft);
-      padding-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .dossier-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
+      gap: 1rem;
     }
 
     .metric-val {
       font-family: 'Fraunces', serif;
-      font-size: 1.9rem;
+      font-size: 1.8rem;
       font-weight: 700;
       line-height: 1.1;
       color: var(--ink);
@@ -183,43 +182,20 @@
 
     .metric-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       text-transform: uppercase;
       color: var(--ink-soft);
-      margin-top: 0.2rem;
+      margin-top: 0.15rem;
     }
 
-    .cta-scroll {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-      width: 100%;
-      justify-content: center;
-      padding: 0.75rem 1rem;
-      background: var(--ink);
-      color: var(--paper);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      text-decoration: none;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .cta-scroll:hover {
-      background: var(--crimson);
-      transform: translate(-2px, -2px);
-    }
-
-    /* ========== CINTA DE LEYENDA / CONTEXTO ========== */
+    /* ========== CINTA DE LEYENDA ========== */
     .ribbon {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 0.9rem 2rem;
+      padding: 0.85rem 2rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 2rem;
+      gap: 1.5rem;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--line);
@@ -247,7 +223,7 @@
       color: var(--teal);
     }
 
-    /* ========== CAPÍTULOS ========== */
+    /* ========== SECCIONES ========== */
     main {
       max-width: 1220px;
       margin: 0 auto;
@@ -255,21 +231,22 @@
     }
 
     .chapter {
-      padding: 4.5rem 0;
+      padding: 3rem 0;
       border-bottom: 1px solid var(--line);
+      scroll-margin-top: 60px;
     }
 
     .chapter-header {
       display: grid;
-      grid-template-columns: 0.3fr 1.7fr;
-      gap: 2rem;
+      grid-template-columns: 0.28fr 1.72fr;
+      gap: 1.5rem;
       align-items: baseline;
-      margin-bottom: 2.25rem;
+      margin-bottom: 1.75rem;
     }
 
     .chapter-num {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--teal);
       text-transform: uppercase;
@@ -278,25 +255,25 @@
 
     .chapter h2 {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(1.8rem, 3.2vw, 2.65rem);
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: -0.02em;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
     }
 
     .chapter-intro {
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       color: var(--ink-soft);
-      max-width: 720px;
+      max-width: 740px;
     }
 
-    /* Lámina del gráfico (se integra sobre el papel) */
+    /* Lámina del gráfico */
     .plate {
       background: var(--paper-card);
       border: 1.5px solid var(--ink);
       box-shadow: 8px 8px 0 rgba(20, 20, 19, 0.08);
-      padding: 1.5rem 1.5rem 0.75rem;
+      padding: 1.25rem 1.25rem 0.75rem;
       margin-bottom: 2rem;
     }
 
@@ -309,22 +286,22 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--ink-soft);
-      padding-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
       margin-bottom: 1rem;
       border-bottom: 1px dashed var(--line);
     }
 
-    /* Bloque de lectura en 2 columnas */
+    /* Bloque de lectura */
     .editorial-notes {
       display: grid;
       grid-template-columns: 1.4fr 0.6fr;
       gap: 2.5rem;
       align-items: start;
-      margin-top: 2rem;
+      margin-top: 1.75rem;
     }
 
     .narrative-copy {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       line-height: 1.78;
       color: var(--ink);
     }
@@ -336,7 +313,7 @@
     }
 
     .source-box {
-      background: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.65);
       border-left: 3px solid var(--ink);
       padding: 1rem 1.25rem;
       font-family: 'JetBrains Mono', monospace;
@@ -356,7 +333,7 @@
     footer {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 2.5rem 2rem 4rem;
+      padding: 2rem 2rem 3.5rem;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -371,10 +348,10 @@
       .chapter-header,
       .editorial-notes {
         grid-template-columns: 1fr;
-        gap: 1.75rem;
+        gap: 1.5rem;
       }
       .hero {
-        padding-top: 6rem;
+        padding-top: 5rem;
       }
       .topbar-nav {
         display: none;
@@ -395,7 +372,7 @@
     </div>
   </nav>
 
-  <!-- PORTADA EDITORIAL -->
+  <!-- PORTADA COMPACTA -->
   <header class="hero">
     <div>
       <div class="kicker">Visualización de datos · UOC</div>
@@ -426,10 +403,73 @@
           <div class="metric-label">Periodo analizado</div>
         </div>
       </div>
-      <a href="#pregunta-1" class="cta-scroll">Abrir Capítulo 01 ↓</a>
     </aside>
   </header>
 
   <div class="ribbon">
     <span><span class="pill pill-red">Rojo</span> Alquiler por encima del IPC</span>
-    <span><span class="pill pill-teal">Verde azulado</span> Alquiler por debajo
+    <span><span class="pill pill-teal">Verde azulado</span> Alquiler por debajo del IPC</span>
+    <span>Datos oficiales: INE (IPVA · IPC · IRPF · VUT)</span>
+  </div>
+
+  <main>
+    <!-- PREGUNTA 1 -->
+    <section id="pregunta-1" class="chapter">
+      <div class="chapter-header">
+        <div class="chapter-num">01 · Mapa provincial</div>
+        <div>
+          <h2>¿En qué provincias el alquiler ha subido más que la inflación desde 2015?</h2>
+          <p class="chapter-intro">
+            En <strong style="color: var(--crimson);">rojo</strong> destacan las provincias donde el alquiler acumulado desde 2015 se ha encarecido más que el coste de la vida (IPC) y en <strong style="color: var(--teal);">verde azulado</strong> aquellas donde ha quedado por debajo. Usa el selector superior para comparar cada año.
+          </p>
+        </div>
+      </div>
+
+      <div class="plate">
+        <div class="plate-meta">
+          <span>Gráfico 01 · Mapa coroplético interactivo</span>
+          <span>Escala divergente: -9 % a +9 % (centro en 0 %)</span>
+        </div>
+
+        <div class="flourish-embed flourish-map" data-src="visualisation/31317438">
+          <script src="https://public.flourish.studio/resources/embed.js"></script>
+          <noscript>
+            <img src="https://public.flourish.studio/visualisation/31317438/thumbnail" width="100%" alt="Mapa coroplético de la evolución del alquiler frente al IPC por provincias (2021-2024)" />
+          </noscript>
+        </div>
+        <div class="flourish-fallback" data-for="visualisation/31317438">
+          <a href="https://public.flourish.studio/visualisation/31317438/visualisation.json?ref=embed-script">
+            https://public.flourish.studio/visualisation/31317438/visualisation.json?ref=embed-script
+          </a>
+        </div>
+      </div>
+
+      <div class="editorial-notes">
+        <p class="narrative-copy">
+          En <strong>2021</strong>, tras años de inflación contenida y el frenazo de precios de 2020 por la pandemia, el alquiler superaba al IPC en casi todo el país. A partir de <strong>2022</strong> el escenario se invierte: el repunte inflacionario, sumado al peso de los contratos vigentes de alquiler y a los topes temporales también en el alquiler, hace que el mapa vire al verde azulado, especialmente en el <strong>noroeste</strong> (Galicia, Asturias, León, Zamora) y parte del interior. Solo un núcleo reducido de mercados más tensionados —<strong>Toledo, Valencia, Málaga, Baleares y Canarias</strong>— se mantiene en rojo o regresa a terreno positivo en <strong>2024</strong>.
+        </p>
+
+        <aside class="source-box">
+          <strong>Nota metodológica</strong>
+          Elaboración propia a partir de datos del INE (IPVA e IPC). Las provincias de Álava, Guipúzcoa, Vizcaya y Navarra aparecen sin datos al no estar cubiertas por el Índice de Precios de la Vivienda en Alquiler del INE.
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 · Práctica de Visualización de Datos (UOC)</span>
+    <span>Hecho con Flourish & GitHub Pages</span>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
+  </script>
+
+</body>
+</html>
