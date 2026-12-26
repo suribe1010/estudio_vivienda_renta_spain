@@ -17,9 +17,9 @@
       --ink-soft: #4A4A45;
       --line: rgba(20, 20, 19, 0.14);
       --teal: #0F766E;
+      --teal-soft: #2A9D8F;
       --teal-bg: rgba(15, 118, 110, 0.08);
       --crimson: #B91C1C;
-      --crimson-bg: rgba(185, 28, 28, 0.08);
     }
 
     * {
@@ -69,7 +69,7 @@
       top: 0;
       left: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--teal), var(--crimson));
+      background: linear-gradient(90deg, var(--teal), var(--teal-soft));
       width: 0%;
       z-index: 101;
       transition: width 0.1s linear;
@@ -88,7 +88,7 @@
     }
 
     .topbar-nav a:hover {
-      color: var(--crimson);
+      color: var(--teal);
     }
 
     /* ========== PORTADA COMPACTA EDITORIAL ========== */
@@ -112,7 +112,7 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--crimson);
+      color: var(--teal);
       margin-bottom: 1rem;
     }
 
@@ -120,7 +120,7 @@
       content: "";
       width: 8px;
       height: 8px;
-      background: var(--crimson);
+      background: var(--teal);
       border-radius: 50%;
     }
 
@@ -137,7 +137,7 @@
     .hero h1 em {
       font-style: italic;
       font-weight: 500;
-      color: var(--crimson);
+      color: var(--teal);
     }
 
     .hero-lead {
@@ -213,14 +213,15 @@
       font-weight: 600;
     }
 
-    .pill-red {
-      background: var(--crimson-bg);
-      color: var(--crimson);
+    .pill-dark {
+      background: var(--teal);
+      color: #FFFFFF;
     }
 
-    .pill-teal {
-      background: var(--teal-bg);
+    .pill-light {
+      background: #E2F1EF;
       color: var(--teal);
+      border: 1px solid rgba(15, 118, 110, 0.25);
     }
 
     /* ========== SECCIONES ========== */
@@ -306,9 +307,13 @@
       color: var(--ink);
     }
 
+    .narrative-copy p + p {
+      margin-top: 1rem;
+    }
+
     .narrative-copy strong {
       font-weight: 700;
-      background: linear-gradient(transparent 65%, rgba(185, 28, 28, 0.14) 65%);
+      background: linear-gradient(transparent 65%, rgba(15, 118, 110, 0.16) 65%);
       padding: 0 2px;
     }
 
@@ -368,7 +373,7 @@
   <nav class="topbar">
     <span>Dossier Visual · Vivienda en España</span>
     <div class="topbar-nav">
-      <a href="#pregunta-1">01. Mapa Provincial</a>
+      <a href="#pregunta-1">01. Alquiler vs. Renta</a>
     </div>
   </nav>
 
@@ -378,8 +383,7 @@
       <div class="kicker">Visualización de datos · UOC</div>
       <h1>¿Dónde se ha encarecido <em>realmente</em> el alquiler en España?</h1>
       <p class="hero-lead">
-        Un recorrido visual por la evolución real del alquiler (deflactado al IPC, base 2015 = 0),
-        la renta neta por hogar y la presión de las viviendas de uso turístico entre 2021 y 2024.
+        Un recorrido visual para comparar cómo ha evolucionado el alquiler frente a los ingresos reales de las familias y qué papel juegan los pisos turísticos en 680 municipios españoles entre 2021 y 2024.
       </p>
     </div>
 
@@ -396,7 +400,7 @@
         </div>
         <div>
           <div class="metric-val">2015</div>
-          <div class="metric-label">Año base (= 0 %)</div>
+          <div class="metric-label">Año base</div>
         </div>
         <div>
           <div class="metric-val">21–24</div>
@@ -407,51 +411,56 @@
   </header>
 
   <div class="ribbon">
-    <span><span class="pill pill-red">Rojo</span> Alquiler por encima del IPC</span>
-    <span><span class="pill pill-teal">Verde azulado</span> Alquiler por debajo del IPC</span>
-    <span>Datos oficiales: INE (IPVA · IPC · IRPF · VUT)</span>
+    <span><span class="pill pill-dark">Verde oscuro</span> La renta ha subido mucho más que el alquiler</span>
+    <span><span class="pill pill-light">Verde muy claro</span> El alquiler sigue más de cerca a la renta</span>
+    <span>Datos oficiales: INE (IPVA · IPC · Renta · Pisos turísticos)</span>
   </div>
 
   <main>
     <!-- PREGUNTA 1 -->
     <section id="pregunta-1" class="chapter">
       <div class="chapter-header">
-        <div class="chapter-num">01 · Mapa provincial</div>
+        <div class="chapter-num">01 · Alquiler vs. renta</div>
         <div>
-          <h2>¿En qué provincias el alquiler ha subido más que la inflación desde 2015?</h2>
+          <h2>¿Ha subido más el alquiler o lo que ganan las familias desde 2015?</h2>
           <p class="chapter-intro">
-            En <strong style="color: var(--crimson);">rojo</strong> destacan las provincias donde el alquiler acumulado desde 2015 se ha encarecido más que el coste de la vida (IPC) y en <strong style="color: var(--teal);">verde azulado</strong> aquellas donde ha quedado por debajo. Usa el selector superior para comparar cada año.
+            El mapa compara cuánto ha cambiado el precio del alquiler frente a la renta de los hogares en cada provincia (descontando la inflación). Cuanto más <strong style="color: var(--teal);">oscuro</strong> es el tono, mayor es la ventaja de los ingresos sobre el alquiler oficial; cuanto más claro, más pegados han ido ambos. Usa el selector de arriba a la izquierda para pasar de 2021 a 2024.
           </p>
         </div>
       </div>
 
       <div class="plate">
         <div class="plate-meta">
-          <span>Gráfico 01 · Mapa coroplético interactivo</span>
-          <span>Escala divergente: -9 % a +9 % (centro en 0 %)</span>
+          <span>Gráfico 01 · Mapa provincial interactivo</span>
+          <span>Diferencia en puntos (base 2015): -30 pts a 0 pts</span>
         </div>
 
-        <div class="flourish-embed flourish-map" data-src="visualisation/31317438">
+        <div class="flourish-embed flourish-map" data-src="visualisation/31330406">
           <script src="https://public.flourish.studio/resources/embed.js"></script>
           <noscript>
-            <img src="https://public.flourish.studio/visualisation/31317438/thumbnail" width="100%" alt="Mapa coroplético de la evolución del alquiler frente al IPC por provincias (2021-2024)" />
+            <img src="https://public.flourish.studio/visualisation/31330406/thumbnail" width="100%" alt="Mapa provincial que compara la evolución del alquiler frente a la renta de los hogares en España (2021-2024)" />
           </noscript>
         </div>
-        <div class="flourish-fallback" data-for="visualisation/31317438">
-          <a href="https://public.flourish.studio/visualisation/31317438/visualisation.json?ref=embed-script">
-            https://public.flourish.studio/visualisation/31317438/visualisation.json?ref=embed-script
+        <div class="flourish-fallback" data-for="visualisation/31330406">
+          <a href="https://public.flourish.studio/visualisation/31330406/visualisation.json?ref=embed-script">
+            https://public.flourish.studio/visualisation/31330406/visualisation.json?ref=embed-script
           </a>
         </div>
       </div>
 
       <div class="editorial-notes">
-        <p class="narrative-copy">
-          En <strong>2021</strong>, tras años de inflación contenida y el frenazo de precios de 2020 por la pandemia, el alquiler superaba al IPC en casi todo el país. A partir de <strong>2022</strong> el escenario se invierte: el repunte inflacionario, sumado al peso de los contratos vigentes de alquiler y a los topes temporales también en el alquiler, hace que el mapa vire al verde azulado, especialmente en el <strong>noroeste</strong> (Galicia, Asturias, León, Zamora) y parte del interior. Solo un núcleo reducido de mercados más tensionados —<strong>Toledo, Valencia, Málaga, Baleares y Canarias</strong>— se mantiene en rojo o regresa a terreno positivo en <strong>2024</strong>.
-        </p>
+        <div class="narrative-copy">
+          <p>
+            A primera vista el mapa sorprende: <strong>no aparece ni una sola provincia en rojo</strong>. Según los datos oficiales, en las 48 provincias analizadas la renta media por hogar ha crecido más rápido que el alquiler desde 2015. En 2021 la diferencia era todavía moderada (unos <strong>-8 puntos</strong> de media), pero hacia 2024 el mapa se oscurece con fuerza hasta rozar los <strong>-18 puntos</strong>, sobre todo en el sur y las islas (<strong>Huelva, Córdoba, Almería, Las Palmas y Santa Cruz de Tenerife</strong>), mientras que en provincias del interior como <strong>Cuenca, Soria o Ávila</strong> ambas cosas han caminado más a la par.
+          </p>
+          <p>
+            ¿Significa esto que hoy es más fácil alquilar un piso que antes? <strong>No exactamente.</strong> El motivo principal está en cómo se mide el dato oficial: el índice del INE recoge todos los <strong>contratos que ya están en vigor</strong> —muchos firmados hace años y protegidos por las subidas limitadas— y no solo el precio de los anuncios nuevos que salen hoy al mercado. Por eso, cuando una familia se queda en su casa, la renta suele ganar terreno al alquiler; pero para quien tiene que mudarse o firmar un contrato nuevo, la realidad de la calle es muy distinta.
+          </p>
+        </div>
 
         <aside class="source-box">
           <strong>Nota metodológica</strong>
-          Elaboración propia a partir de datos del INE (IPVA e IPC). Las provincias de Álava, Guipúzcoa, Vizcaya y Navarra aparecen sin datos al no estar cubiertas por el Índice de Precios de la Vivienda en Alquiler del INE.
+          Elaboración propia con datos del INE (Índice de Precios de la Vivienda en Alquiler, IPC y renta neta por hogar). Se utiliza una escala secuencial en verde azulado porque en todas las provincias y años la diferencia resulta negativa. Álava, Guipúzcoa, Vizcaya y Navarra aparecen sin datos al no estar incluidas en el IPVA del INE.
         </aside>
       </div>
     </section>
