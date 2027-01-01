@@ -292,6 +292,21 @@
       border-bottom: 1px dashed var(--line);
     }
 
+    /* Dos gráficos lado a lado en la Sección 2 */
+    .plates-dual {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 1.5rem;
+      align-items: stretch;
+      margin-bottom: 2rem;
+    }
+
+    .plates-dual .plate {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
     /* Bloque de lectura */
     .editorial-notes {
       display: grid;
@@ -348,6 +363,12 @@
       color: var(--ink-soft);
     }
 
+    @media (max-width: 960px) {
+      .plates-dual {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 860px) {
       .hero,
       .chapter-header,
@@ -374,6 +395,7 @@
     <span>Dossier Visual · Vivienda en España</span>
     <div class="topbar-nav">
       <a href="#pregunta-1">01. Alquiler vs. Renta</a>
+      <a href="#pregunta-2">02. Pisos turísticos</a>
     </div>
   </nav>
 
@@ -392,7 +414,7 @@
       <div class="dossier-grid">
         <div>
           <div class="metric-val">680</div>
-          <div class="metric-label">Municipios (>10k hab.)</div>
+          <div class="metric-label">Municipios (&gt;10k hab.)</div>
         </div>
         <div>
           <div class="metric-val">48</div>
@@ -464,11 +486,80 @@
         </aside>
       </div>
     </section>
+
+    <!-- PREGUNTA 2 -->
+    <section id="pregunta-2" class="chapter">
+      <div class="chapter-header">
+        <div class="chapter-num">02 · Pisos turísticos</div>
+        <div>
+          <h2>¿Suben más los alquileres donde hay más viviendas turísticas?</h2>
+          <p class="chapter-intro">
+            Para responderlo sin quedarse en casos aislados, ponemos dos miradas lado a lado: a la izquierda, los <strong>680 municipios</strong> uno a uno (con filtro para cambiar de 2021 a 2024); a la derecha, el resumen acumulado de los cuatro años para ver con qué frecuencia aparecen las subidas fuertes según lo saturado que esté cada municipio.
+          </p>
+        </div>
+      </div>
+
+      <div class="plates-dual">
+        <!-- Gráfico 2A: Dispersión -->
+        <div class="plate">
+          <div class="plate-meta">
+            <span>Gráfico 02A · Municipio a municipio</span>
+            <span>Filtro por año (2021–2024)</span>
+          </div>
+          <div class="flourish-embed flourish-scatter" data-src="visualisation/31368057">
+            <script src="https://public.flourish.studio/resources/embed.js"></script>
+            <noscript>
+              <img src="https://public.flourish.studio/visualisation/31368057/thumbnail" width="100%" alt="Gráfico de dispersión entre pisos turísticos y subida anual del alquiler" />
+            </noscript>
+          </div>
+          <div class="flourish-fallback" data-for="visualisation/31368057">
+            <a href="https://public.flourish.studio/visualisation/31368057/visualisation.json?ref=embed-script">
+              https://public.flourish.studio/visualisation/31368057/visualisation.json?ref=embed-script
+            </a>
+          </div>
+        </div>
+
+        <!-- Gráfico 2B: Barras apiladas 100% -->
+        <div class="plate">
+          <div class="plate-meta">
+            <span>Gráfico 02B · Resumen de probabilidad</span>
+            <span>Acumulado 2021–2024</span>
+          </div>
+          <div class="flourish-embed flourish-chart" data-src="visualisation/31368095">
+            <script src="https://public.flourish.studio/resources/embed.js"></script>
+            <noscript>
+              <img src="https://public.flourish.studio/visualisation/31368095/thumbnail" width="100%" alt="Barras horizontales apiladas con la proporción de subidas de alquiler según el peso de pisos turísticos" />
+            </noscript>
+          </div>
+          <div class="flourish-fallback" data-for="visualisation/31368095">
+            <a href="https://public.flourish.studio/visualisation/31368095/visualisation.json?ref=embed-script">
+              https://public.flourish.studio/visualisation/31368095/visualisation.json?ref=embed-script
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-notes">
+        <div class="narrative-copy">
+          <p>
+            Si miras la nube de puntos de la izquierda, lo primero que queda claro es que <strong>el turismo no lo explica todo</strong>: hay municipios con muy pocos pisos turísticos donde el alquiler también se ha movido, y otros muy turísticos donde apenas ha variado un año concreto. Aun así, <strong>la línea de tendencia siempre apunta ligeramente hacia arriba</strong> —especialmente en <strong>2022</strong>, cuando se notó más el rebote tras la pandemia—.
+          </p>
+          <p>
+            El gráfico de la derecha traduce esa nube en algo mucho más fácil de leer: en los pueblos con <strong>pocos pisos turísticos</strong>, más de <strong>8 de cada 10 veces (84 %)</strong> el alquiler se mantiene en subidas bajas. En cambio, en los municipios <strong>muy saturados</strong>, ese porcentaje cae al <strong>76 %</strong> y las subidas fuertes (altas o críticas) ganan peso paso a paso. Es decir: tener más viviendas turísticas <strong>no garantiza</strong> un subidón automático cada año, pero sí <strong>aumenta claramente la probabilidad</strong> de que el alquiler se tense más.
+          </p>
+        </div>
+
+        <aside class="source-box">
+          <strong>Cómo leer esta sección</strong>
+          El gráfico de dispersión muestra los 680 municipios de más de 10.000 habitantes en el año seleccionado (puedes pasar el ratón por cualquier punto para ver su provincia y renta media). El gráfico de barras junta los cuatro años (2021–2024, 2.720 observaciones) para mostrar el patrón general sin que un solo año excepcional distorsione la foto.
+        </aside>
+      </div>
+    </section>
   </main>
 
   <footer>
     <span>© 2026 · Práctica de Visualización de Datos (UOC)</span>
-    <span>Hecho con Flourish & GitHub Pages</span>
+    <span>Hecho con Flourish &amp; GitHub Pages</span>
   </footer>
 
   <script>
