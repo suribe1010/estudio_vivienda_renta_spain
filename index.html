@@ -335,4 +335,285 @@
 
     .source-box {
       background: rgba(255, 255, 255, 0.65);
-      border-left: 3px solid
+      border-left: 3px solid var(--ink);
+      padding: 1rem 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .source-box strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    footer {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 2rem 2rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .chapter-header,
+      .editorial-notes {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .hero {
+        padding-top: 5rem;
+      }
+      .topbar-nav {
+        display: none;
+      }
+      .plate {
+        padding: 0.75rem 0.5rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar-progress" id="progressBar"></div>
+  <nav class="topbar">
+    <span>Dossier Visual · Vivienda en España</span>
+    <div class="topbar-nav">
+      <a href="#pregunta-1">01. Alquiler vs. Renta</a>
+      <a href="#pregunta-2">02. Pisos turísticos</a>
+      <a href="#pregunta-3">03. Mapa VUT</a>
+    </div>
+  </nav>
+
+  <!-- PORTADA COMPACTA -->
+  <header class="hero">
+    <div>
+      <div class="kicker">Visualización de datos · UOC</div>
+      <h1>¿Dónde se ha encarecido <em>realmente</em> el alquiler en España?</h1>
+      <p class="hero-lead">
+        Un recorrido visual para comparar cómo ha evolucionado el alquiler frente a los ingresos reales de las familias y qué papel juegan los pisos turísticos en 680 municipios españoles entre 2021 y 2024.
+      </p>
+    </div>
+
+    <aside class="dossier-card">
+      <div class="dossier-title">Ficha técnica del estudio</div>
+      <div class="dossier-grid">
+        <div>
+          <div class="metric-val">680</div>
+          <div class="metric-label">Municipios (&gt;10k hab.)</div>
+        </div>
+        <div>
+          <div class="metric-val">48</div>
+          <div class="metric-label">Provincias IPVA</div>
+        </div>
+        <div>
+          <div class="metric-val">2015</div>
+          <div class="metric-label">Año base</div>
+        </div>
+        <div>
+          <div class="metric-val">21–24</div>
+          <div class="metric-label">Periodo analizado</div>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  <div class="ribbon">
+    <span><span class="pill pill-dark">Verde oscuro</span> La renta ha subido mucho más que el alquiler</span>
+    <span><span class="pill pill-light">Verde muy claro</span> El alquiler sigue más de cerca a la renta</span>
+    <span>Datos oficiales: INE (IPVA · IPC · Renta · Pisos turísticos)</span>
+  </div>
+
+  <main>
+    <!-- PREGUNTA 1 -->
+    <section id="pregunta-1" class="chapter">
+      <div class="chapter-header">
+        <div class="chapter-num">01 · Alquiler vs. renta</div>
+        <div>
+          <h2>¿Ha subido más el alquiler o lo que ganan las familias desde 2015?</h2>
+          <p class="chapter-intro">
+            El mapa compara cuánto ha cambiado el precio del alquiler frente a la renta de los hogares en cada provincia (descontando la inflación). Cuanto más <strong style="color: var(--teal);">oscuro</strong> es el tono, mayor es la ventaja de los ingresos sobre el alquiler oficial; cuanto más claro, más pegados han ido ambos. Usa el selector de arriba a la izquierda para pasar de 2021 a 2024.
+          </p>
+        </div>
+      </div>
+
+      <div class="plate">
+        <div class="plate-meta">
+          <span>Gráfico 01 · Mapa provincial interactivo</span>
+          <span>Diferencia en puntos (base 2015): -30 pts a 0 pts</span>
+        </div>
+
+        <div class="flourish-embed flourish-map" data-src="visualisation/31330406">
+          <script src="https://public.flourish.studio/resources/embed.js"></script>
+          <noscript>
+            <img src="https://public.flourish.studio/visualisation/31330406/thumbnail" width="100%" alt="Mapa provincial que compara la evolución del alquiler frente a la renta de los hogares en España (2021-2024)" />
+          </noscript>
+        </div>
+        <div class="flourish-fallback" data-for="visualisation/31330406">
+          <a href="https://public.flourish.studio/visualisation/31330406/visualisation.json?ref=embed-script">
+            https://public.flourish.studio/visualisation/31330406/visualisation.json?ref=embed-script
+          </a>
+        </div>
+      </div>
+
+      <div class="editorial-notes">
+        <div class="narrative-copy">
+          <p>
+            A primera vista el mapa sorprende: <strong>no aparece ni una sola provincia en rojo</strong>. Según los datos oficiales, en las 48 provincias analizadas la renta media por hogar ha crecido más rápido que el alquiler desde 2015. En 2021 la diferencia era todavía moderada (unos <strong>-8 puntos</strong> de media), pero hacia 2024 el mapa se oscurece con fuerza hasta rozar los <strong>-18 puntos</strong>, sobre todo en el sur y las islas (<strong>Huelva, Córdoba, Almería, Las Palmas y Santa Cruz de Tenerife</strong>), mientras que en provincias del interior como <strong>Cuenca, Soria o Ávila</strong> ambas cosas han caminado más a la par.
+          </p>
+          <p>
+            ¿Significa esto que hoy es más fácil alquilar un piso que antes? <strong>No exactamente.</strong> El motivo principal está en cómo se mide el dato oficial: el índice del INE recoge todos los <strong>contratos que ya están en vigor</strong> —muchos firmados hace años y protegidos por las subidas limitadas— y no solo el precio de los anuncios nuevos que salen hoy al mercado. Por eso, cuando una familia se queda en su casa, la renta suele ganar terreno al alquiler; pero para quien tiene que mudarse o firmar un contrato nuevo, la realidad de la calle es muy distinta.
+          </p>
+        </div>
+
+        <aside class="source-box">
+          <strong>Nota metodológica</strong>
+          Elaboración propia con datos del INE (Índice de Precios de la Vivienda en Alquiler, IPC y renta neta por hogar). Se utiliza una escala secuencial en verde azulado porque en todas las provincias y años la diferencia resulta negativa. Álava, Guipúzcoa, Vizcaya y Navarra aparecen sin datos al no estar incluidas en el IPVA del INE.
+        </aside>
+      </div>
+    </section>
+
+    <!-- PREGUNTA 2 -->
+    <section id="pregunta-2" class="chapter">
+      <div class="chapter-header">
+        <div class="chapter-num">02 · Pisos turísticos</div>
+        <div>
+          <h2>¿Suben más los alquileres donde hay más viviendas turísticas?</h2>
+          <p class="chapter-intro">
+            Para responderlo sin quedarse en casos aislados, primero miramos los <strong>680 municipios</strong> uno a uno (con filtro para cambiar de 2021 a 2024) y debajo el resumen acumulado de los cuatro años para ver con qué frecuencia aparecen las subidas fuertes según lo saturado que esté cada municipio.
+          </p>
+        </div>
+      </div>
+
+      <div class="plates-stack">
+        <!-- Gráfico 2A: Dispersión -->
+        <div class="plate">
+          <div class="plate-meta">
+            <span>Gráfico 02A · Municipio a municipio</span>
+            <span>Filtro por año (2021–2024)</span>
+          </div>
+          <div class="flourish-embed flourish-scatter" data-src="visualisation/31368057">
+            <script src="https://public.flourish.studio/resources/embed.js"></script>
+            <noscript>
+              <img src="https://public.flourish.studio/visualisation/31368057/thumbnail" width="100%" alt="Gráfico de dispersión entre pisos turísticos y subida anual del alquiler" />
+            </noscript>
+          </div>
+          <div class="flourish-fallback" data-for="visualisation/31368057">
+            <a href="https://public.flourish.studio/visualisation/31368057/visualisation.json?ref=embed-script">
+              https://public.flourish.studio/visualisation/31368057/visualisation.json?ref=embed-script
+            </a>
+          </div>
+        </div>
+
+        <!-- Gráfico 2B: Barras apiladas 100% -->
+        <div class="plate">
+          <div class="plate-meta">
+            <span>Gráfico 02B · Resumen de probabilidad</span>
+            <span>Acumulado 2021–2024</span>
+          </div>
+          <div class="flourish-embed flourish-chart" data-src="visualisation/31368095">
+            <script src="https://public.flourish.studio/resources/embed.js"></script>
+            <noscript>
+              <img src="https://public.flourish.studio/visualisation/31368095/thumbnail" width="100%" alt="Barras horizontales apiladas con la proporción de subidas de alquiler según el peso de pisos turísticos" />
+            </noscript>
+          </div>
+          <div class="flourish-fallback" data-for="visualisation/31368095">
+            <a href="https://public.flourish.studio/visualisation/31368095/visualisation.json?ref=embed-script">
+              https://public.flourish.studio/visualisation/31368095/visualisation.json?ref=embed-script
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-notes">
+        <div class="narrative-copy">
+          <p>
+            Si miras la nube de puntos, lo primero que queda claro es que <strong>el turismo no lo explica todo</strong>: hay municipios con muy pocos pisos turísticos donde el alquiler también se ha movido, y otros muy turísticos donde apenas ha variado un año concreto. Aun así, <strong>la línea de tendencia siempre apunta ligeramente hacia arriba</strong> —especialmente en <strong>2022</strong>, cuando se notó más el rebote tras la pandemia—.
+          </p>
+          <p>
+            El gráfico de barras traduce esa nube en algo mucho más fácil de leer: en los pueblos con <strong>pocos pisos turísticos</strong>, más de <strong>8 de cada 10 veces (84 %)</strong> el alquiler se mantiene en subidas bajas. En cambio, en los municipios <strong>muy saturados</strong>, ese porcentaje cae al <strong>76 %</strong> y las subidas fuertes (altas o críticas) ganan peso paso a paso. Es decir: tener más viviendas turísticas <strong>no garantiza</strong> un subidón automático cada año, pero sí <strong>aumenta claramente la probabilidad</strong> de que el alquiler se tense más.
+          </p>
+        </div>
+
+        <aside class="source-box">
+          <strong>Cómo leer esta sección</strong>
+          El gráfico de dispersión muestra los 680 municipios de más de 10.000 habitantes en el año seleccionado (puedes pasar el ratón por cualquier punto para ver su provincia y renta media). El gráfico de barras junta los cuatro años (2021–2024, 2.720 observaciones) para mostrar el patrón general sin que un solo año excepcional distorsione la foto.
+        </aside>
+      </div>
+    </section>
+
+    <!-- PREGUNTA 3 -->
+    <section id="pregunta-3" class="chapter">
+      <div class="chapter-header">
+        <div class="chapter-num" style="color: var(--crimson);">03 · Mapa de viviendas turísticas</div>
+        <div>
+          <h2>¿Y dónde están las viviendas turísticas en España?</h2>
+          <p class="chapter-intro">
+            Cuando pasamos los datos al mapa, la fotografía es inconfundible: la presión turística no se reparte de forma homogénea, sino que se concentra en la <strong>costa mediterránea y los archipiélagos</strong>. Cuanto más <strong style="color: var(--crimson);">granate</strong> es la provincia, mayor es el peso de las viviendas turísticas sobre su censo en 2024.
+          </p>
+        </div>
+      </div>
+
+      <div class="plate">
+        <div class="plate-meta">
+          <span>Gráfico 03 · Mapa provincial de presión turística</span>
+          <span>% VUT sobre el censo (2024): 0,11 % a 6,99 %</span>
+        </div>
+
+        <div class="flourish-embed flourish-map" data-src="visualisation/31368225">
+          <script src="https://public.flourish.studio/resources/embed.js"></script>
+          <noscript>
+            <img src="https://public.flourish.studio/visualisation/31368225/thumbnail" width="100%" alt="Mapa provincial con el porcentaje de viviendas de uso turístico sobre el total del censo en España (2024)" />
+          </noscript>
+        </div>
+        <div class="flourish-fallback" data-for="visualisation/31368225">
+          <a href="https://public.flourish.studio/visualisation/31368225/visualisation.json?ref=embed-script">
+            https://public.flourish.studio/visualisation/31368225/visualisation.json?ref=embed-script
+          </a>
+        </div>
+      </div>
+
+      <div class="editorial-notes">
+        <div class="narrative-copy">
+          <p>
+            El mapa dibuja dos Españas muy distintas. En la cima se sitúan las dos provincias insulares —<strong class="hl-red">Las Palmas (6,99 %)</strong> e <strong class="hl-red">Illes Balears (6,08 %)</strong>—, seguidas muy de cerca por <strong class="hl-red">Málaga (4,89 %)</strong>, <strong class="hl-red">Santa Cruz de Tenerife (4,82 %)</strong> y <strong class="hl-red">Girona (4,42 %)</strong>. Detrás aparecen <strong>Cádiz (3,60 %)</strong>, <strong>Alicante (3,26 %)</strong> y <strong>Tarragona (3,24 %)</strong>. En el extremo opuesto, casi todo el interior —con mínimos en <strong>Palencia (0,11 %)</strong>, <strong>Valladolid (0,15 %)</strong> o <strong>Ciudad Real (0,16 %)</strong>— apenas siente esta presión.
+          </p>
+          <p>
+            ¿Coincide todo esto con la tensión del alquiler? <strong>Solo en parte.</strong> <strong>Málaga</strong> es el caso donde todo se junta: casi un 5 % de viviendas turísticas, la mayor subida real media en 2024 (<strong>+2,00 %</strong>) y <strong>12 de sus 19 municipios en nivel crítico</strong>. Sin embargo, <strong>Girona</strong> tiene una densidad turística casi idéntica (<strong>4,42 %</strong>) y no registra ningún municipio crítico en 2024. Eso demuestra que el impacto real de los pisos turísticos depende también de cuánto alquiler habitual se necesita en cada provincia durante todo el año.
+          </p>
+        </div>
+
+        <aside class="source-box">
+          <strong>Datos del mapa (2024)</strong>
+          Media provincial de los 680 municipios de más de 10.000 habitantes analizados (datos INE de agosto de 2024). Pasa el ratón por cada provincia para consultar su comunidad autónoma y la renta media por hogar. Álava, Guipúzcoa, Vizcaya y Navarra aparecen sin datos al no formar parte del IPVA.
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 · Práctica de Visualización de Datos (UOC)</span>
+    <span>Hecho con Flourish &amp; GitHub Pages</span>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
+  </script>
+
+</body>
+</html>
