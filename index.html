@@ -20,6 +20,9 @@
       --teal-soft: #2A9D8F;
       --teal-bg: rgba(15, 118, 110, 0.08);
       --crimson: #7F1D1D;
+      --red: #DC2626;
+      --amber: #F59E0B;
+      --slate: #94A3B8;
     }
 
     * {
@@ -223,6 +226,34 @@
       color: #FFFFFF;
     }
 
+    /* ========== LEYENDA DE COLORES V9 ========== */
+    .region-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 0.75rem 1.1rem;
+      margin-bottom: 1.25rem;
+      background: rgba(243, 239, 230, 0.55);
+      border: 1px solid var(--line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--ink);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
     /* ========== SECCIONES ========== */
     main {
       max-width: 1220px;
@@ -295,40 +326,16 @@
       border-bottom: 1px dashed var(--line);
     }
 
-    /* Hueco temporal para V9 */
-    .v9-placeholder {
-      border: 2px dashed rgba(127, 29, 29, 0.35);
-      background: repeating-linear-gradient(
-        -45deg,
-        rgba(127, 29, 29, 0.03),
-        rgba(127, 29, 29, 0.03) 10px,
-        transparent 10px,
-        transparent 20px
-      );
-      padding: 4.5rem 2rem;
-      text-align: center;
-      margin-bottom: 0.5rem;
+    /* Dos gráficos lado a lado en la Sección 2 (V9A + V9B) */
+    .plates-dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
     }
 
-    .v9-placeholder .badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--crimson);
-      background: rgba(127, 29, 29, 0.09);
-      padding: 0.3rem 0.75rem;
-      border-radius: 3px;
-      margin-bottom: 0.75rem;
-    }
-
-    .v9-placeholder p {
-      font-size: 0.98rem;
-      color: var(--ink-soft);
-      max-width: 520px;
-      margin: 0 auto;
+    .plates-dual .plate {
+      margin-bottom: 0;
     }
 
     /* Dos gráficos apilados a todo lo ancho en la Sección 4 */
@@ -406,7 +413,8 @@
     @media (max-width: 860px) {
       .hero,
       .chapter-header,
-      .editorial-notes {
+      .editorial-notes,
+      .plates-dual {
         grid-template-columns: 1fr;
         gap: 1.5rem;
       }
@@ -523,7 +531,7 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 02: HUECO PARA V9 (ALERTA DE ESFUERZO 2024) -->
+    <!-- SECCIÓN 02: V9A + V9B (ALERTA DE ESFUERZO 2024) -->
     <section id="seccion-2" class="chapter">
       <div class="chapter-header">
         <div class="chapter-num alert">02 · La alerta de 2024</div>
@@ -535,35 +543,67 @@
         </div>
       </div>
 
-      <div class="plate">
-        <div class="plate-meta">
-          <span>Gráfico 02 (V9) · Alerta de esfuerzo 2024</span>
-          <span>Reparto regional y Top 10 municipios afectados</span>
+      <!-- Leyenda común para ambos gráficos de la Sección 02 -->
+      <div class="region-legend">
+        <strong>Color por macroregión:</strong>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--red);"></span> Rojo = Arco Mediterráneo e Islas</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--amber);"></span> Naranja = Sur y Canarias</span>
+        <span class="legend-item"><span class="legend-dot" style="background: var(--slate);"></span> Gris = Centro Peninsular</span>
+      </div>
+
+      <div class="plates-dual">
+        <!-- V9A: Reparto regional -->
+        <div class="plate">
+          <div class="plate-meta">
+            <span>Gráfico 02A · Reparto regional</span>
+            <span>35 municipios en 2024 (%)</span>
+          </div>
+          <div class="flourish-embed flourish-chart" data-src="visualisation/31370508">
+            <script src="https://public.flourish.studio/resources/embed.js"></script>
+            <noscript>
+              <img src="https://public.flourish.studio/visualisation/31370508/thumbnail" width="100%" alt="Reparto regional de los 35 municipios donde el alquiler superó a la renta en 2024" />
+            </noscript>
+          </div>
+          <div class="flourish-fallback" data-for="visualisation/31370508">
+            <a href="https://public.flourish.studio/visualisation/31370508/visualisation.json?ref=embed-script">
+              https://public.flourish.studio/visualisation/31370508/visualisation.json?ref=embed-script
+            </a>
+          </div>
         </div>
 
-        <!-- ========== PEGA AQUÍ EL CÓDIGO EMBED DE FLOURISH PARA V9 ========== -->
-        <div class="v9-placeholder">
-          <div class="badge">Espacio reservado · Gráfico V9</div>
-          <p>
-            Aquí irá el panel doble de <strong>Alerta de esfuerzo 2024</strong> (izquierda: reparto de los 35 municipios por macroregión; derecha: Top 10 con mayor brecha anual alquiler vs. renta).
-          </p>
+        <!-- V9B: Top 10 municipios -->
+        <div class="plate">
+          <div class="plate-meta">
+            <span>Gráfico 02B · Top 10 municipios</span>
+            <span>Brecha anual alquiler &minus; renta (p.p.)</span>
+          </div>
+          <div class="flourish-embed flourish-chart" data-src="visualisation/31371078">
+            <script src="https://public.flourish.studio/resources/embed.js"></script>
+            <noscript>
+              <img src="https://public.flourish.studio/visualisation/31371078/thumbnail" width="100%" alt="Top 10 municipios con mayor pérdida de poder adquisitivo frente al alquiler en 2024" />
+            </noscript>
+          </div>
+          <div class="flourish-fallback" data-for="visualisation/31371078">
+            <a href="https://public.flourish.studio/visualisation/31371078/visualisation.json?ref=embed-script">
+              https://public.flourish.studio/visualisation/31371078/visualisation.json?ref=embed-script
+            </a>
+          </div>
         </div>
-        <!-- ================================================================== -->
       </div>
 
       <div class="editorial-notes">
         <div class="narrative-copy">
           <p>
-            El resultado es claro: el <strong class="hl-red">74 % de los municipios</strong> donde las familias empezaron a perder poder adquisitivo frente al alquiler en 2024 (<strong>26 de los 35</strong>) se concentra en el <strong class="hl-red">Arco Mediterráneo e Islas</strong>, frente a 7 en Sur y Canarias (20 %), 2 en el Centro Peninsular (6 %) y ninguno en el Norte y Valle del Ebro.
+            El resultado es claro: el <strong class="hl-red">74,3 % de los municipios</strong> donde las familias empezaron a perder poder adquisitivo frente al alquiler en 2024 (<strong>26 de los 35</strong>) se concentra en el <strong class="hl-red">Arco Mediterráneo e Islas</strong> (en rojo), frente a 7 en <strong>Sur y Canarias</strong> (20 %, en naranja), 2 en el Centro Peninsular (5,7 %) y ninguno en el Norte y Valle del Ebro.
           </p>
           <p>
-            En el Top 10 destacan casos extremos como <strong class="hl-red">Carlet (+12,09 p.p.)</strong>, <strong class="hl-red">Álora (+1,95 p.p.)</strong> o <strong class="hl-red">Cambrils (+1,79 p.p.)</strong>. Esto abre la siguiente pregunta inevitable: <strong>¿qué tienen en común buena parte de estas zonas del Mediterráneo y las islas?</strong>
+            En el Top 10 destacan casos extremos como <strong class="hl-red">Carlet (+12,09 p.p.)</strong>, <strong class="hl-red">Cambrils (+1,79 p.p.)</strong> o <strong>Álora (+1,95 p.p.)</strong> y <strong>Ogíjares (+1,39 p.p.)</strong> en el sur. Esto abre la siguiente pregunta inevitable: <strong>¿qué tienen en común buena parte de estas zonas del Mediterráneo y las islas?</strong>
           </p>
         </div>
 
         <aside class="source-box">
           <strong>Criterio de selección (V9)</strong>
-          Filtro sobre el año 2024 para aquellos municipios con diferencial anual positivo (<em>Subida anual alquiler % &minus; Subida anual renta % &gt; 0</em>). Datos extraídos de la base unificada de 680 municipios (INE).
+          Filtro sobre el año 2024 para aquellos municipios con diferencial anual positivo (<em>Subida anual alquiler % &minus; Subida anual renta % &gt; 0</em>). El color rojo identifica municipios del <strong>Arco Mediterráneo e Islas</strong> y el naranja los de <strong>Sur y Canarias</strong>. Datos extraídos de la base unificada de 680 municipios (INE).
         </aside>
       </div>
     </section>
