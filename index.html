@@ -144,10 +144,33 @@
     }
 
     .hero-lead {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: var(--ink-soft);
       max-width: 620px;
       line-height: 1.65;
+    }
+
+    .hero-steps {
+      list-style: none;
+      margin-top: 0.75rem;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .hero-steps li {
+      display: flex;
+      gap: 0.55rem;
+      align-items: baseline;
+    }
+
+    .hero-steps .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--teal);
+      flex-shrink: 0;
     }
 
     /* Ficha técnica tipo dossier */
@@ -448,9 +471,13 @@
     <div>
       <div class="kicker">Visualización de datos · UOC</div>
       <h1>¿Dónde se ha encarecido <em>realmente</em> el alquiler en España?</h1>
-      <p class="hero-lead">
-        Un recorrido visual en cuatro pasos: primero comparamos el alquiler con los ingresos familiares y dónde ya salta la alarma en 2024; después ubicamos las viviendas turísticas y comprobamos si empujan al alza los precios en 680 municipios españoles.
-      </p>
+      <p class="hero-lead">Un recorrido visual en 4 pasos:</p>
+      <ol class="hero-steps">
+        <li><span class="step-num">01.</span><span>Comparamos la subida del alquiler con la subida de la renta.</span></li>
+        <li><span class="step-num">02.</span><span>Vemos dónde están subiendo más los alquileres en 2024.</span></li>
+        <li><span class="step-num">03.</span><span>Analizamos por qué suben más y su influencia con los pisos turísticos.</span></li>
+        <li><span class="step-num">04.</span><span>Observamos la situación de 680 municipios españoles.</span></li>
+      </ol>
     </div>
 
     <aside class="dossier-card">
@@ -462,7 +489,7 @@
         </div>
         <div>
           <div class="metric-val">48</div>
-          <div class="metric-label">Provincias IPVA</div>
+          <div class="metric-label">Provincias</div>
         </div>
         <div>
           <div class="metric-val">2015</div>
@@ -538,7 +565,7 @@
         <div>
           <h2>El bolsillo empieza a perder: 35 municipios donde el alquiler ya gana a la renta</h2>
           <p class="chapter-intro">
-            Aunque la media acumulada desde 2015 parezca tranquila, al hacer zoom solo en el año <strong>2024</strong> aparecen <strong>35 municipios</strong> donde la subida anual del alquiler superó al crecimiento de los ingresos familiares.
+            Aunque en el <strong>acumulado desde 2015</strong> (mapa anterior) la renta media provincial vaya por delante, al hacer zoom solo en el último año (<strong>2024</strong>) y municipio a municipio aparecen <strong>35 localidades concretas</strong> donde la tendencia se da la vuelta: el alquiler ha subido más rápido que los ingresos familiares.
           </p>
         </div>
       </div>
@@ -575,7 +602,7 @@
         <div class="plate">
           <div class="plate-meta">
             <span>Gráfico 02B · Top 10 municipios</span>
-            <span>Brecha anual alquiler &minus; renta (p.p.)</span>
+            <span>Brecha anual alquiler &minus; renta (%)</span>
           </div>
           <div class="flourish-embed flourish-chart" data-src="visualisation/31371078">
             <script src="https://public.flourish.studio/resources/embed.js"></script>
@@ -597,12 +624,12 @@
             El resultado es claro: el <strong class="hl-red">74,3 % de los municipios</strong> donde las familias empezaron a perder poder adquisitivo frente al alquiler en 2024 (<strong>26 de los 35</strong>) se concentra en el <strong class="hl-red">Arco Mediterráneo e Islas</strong> (en rojo), frente a 7 en <strong>Sur y Canarias</strong> (20 %, en naranja), 2 en el Centro Peninsular (5,7 %) y ninguno en el Norte y Valle del Ebro.
           </p>
           <p>
-            En el Top 10 destacan casos extremos como <strong class="hl-red">Carlet (+12,09 p.p.)</strong>, <strong class="hl-red">Cambrils (+1,79 p.p.)</strong> o <strong>Álora (+1,95 p.p.)</strong> y <strong>Ogíjares (+1,39 p.p.)</strong> en el sur. Esto abre la siguiente pregunta inevitable: <strong>¿qué tienen en común buena parte de estas zonas del Mediterráneo y las islas?</strong>
+            En el Top 10 destacan casos extremos como <strong class="hl-red">Carlet (+12,09 %)</strong>, <strong class="hl-red">Cambrils (+1,79 %)</strong> o <strong>Álora (+1,95 %)</strong> y <strong>Ogíjares (+1,39 %)</strong> en el sur. Esto abre la siguiente pregunta inevitable: <strong>¿qué tienen en común buena parte de estas zonas del Mediterráneo y las islas? ¿Tienen un mayor porcentaje de vivienda turística? Veámoslo.</strong>
           </p>
         </div>
 
         <aside class="source-box">
-          <strong>Criterio de selección (V9)</strong>
+          <strong>Criterio de selección</strong>
           Filtro sobre el año 2024 para aquellos municipios con diferencial anual positivo (<em>Subida anual alquiler % &minus; Subida anual renta % &gt; 0</em>). El color rojo identifica municipios del <strong>Arco Mediterráneo e Islas</strong> y el naranja los de <strong>Sur y Canarias</strong>. Datos extraídos de la base unificada de 680 municipios (INE).
         </aside>
       </div>
@@ -613,7 +640,7 @@
       <div class="chapter-header">
         <div class="chapter-num alert">03 · Mapa de viviendas turísticas</div>
         <div>
-          <h2>¿Y dónde están las viviendas turísticas en España?</h2>
+          <h2>¿Dónde están las viviendas turísticas en España?</h2>
           <p class="chapter-intro">
             Al llevar las viviendas de uso turístico (VUT) al mapa, la coincidencia geográfica salta a la vista: la presión se concentra en la <strong>costa mediterránea y los archipiélagos</strong>. Cuanto más <strong style="color: var(--crimson);">granate</strong> es la provincia, mayor es el peso de las viviendas turísticas sobre su censo en 2024.
           </p>
